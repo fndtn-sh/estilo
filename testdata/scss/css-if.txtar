@@ -1,0 +1,35 @@
+if() is first read as the legacy if($condition, $if-true, $if-false) and, failing that, as
+the CSS if(condition: value; else: value) (stylesheet.dart:3028-3059, 3129-3145). A condition is
+not, and or or over groups: a parenthesized condition, sass(expression), or a function call,
+with whitespace required after not, and and or (3148-3205, 3292-3350); after an arbitrary
+substitution such as var() it is raw, which may not hold sass() (3217-3289, if.dart:249-256).
+Dart Sass compiles the first rule and rejects each later declaration.
+-- input --
+a { b: if(true, 1, 2); c: if(sass($d): 1; else: 2); e: if(not media(print): 1); f: if(var(--g) style(--h): 1); }
+i { j: if(css(1) and css(2) or css(3): k); }
+l { m: if(not(css()): n); }
+o { p: if(var(--q) sass(true): r); }
+s { t: if((): u); }
+v { w: if(css(1): x, css(2): y); }
+-- tree --
+rule 0..112 prelude "a" block 3..111
+  declaration 4..22 name 4..5 "b" prelude "if(true, 1, 2)"
+  declaration 23..51 name 23..24 "c" prelude "if(sass($d): 1; else: 2)"
+  declaration 52..79 name 52..53 "e" prelude "if(not media(print): 1)"
+  declaration 80..110 name 80..81 "f" prelude "if(var(--g) style(--h): 1)"
+rule 113..157 prelude "i" block 116..156
+  declaration 117..155 name 117..118 "j" prelude "if(css(1) and css(2) or css(3): k)"
+rule 158..185 prelude "l" block 161..184
+  declaration 162..183 name 162..163 "m" prelude "if(not(css()): n)"
+rule 186..222 prelude "o" block 189..221
+  declaration 190..220 name 190..191 "p" prelude "if(var(--q) sass(true): r)"
+rule 223..242 prelude "s" block 226..241
+  declaration 227..240 name 227..228 "t" prelude "if((): u)"
+rule 243..277 prelude "v" block 246..276
+  declaration 247..275 name 247..248 "w" prelude "if(css(1): x, css(2): y)"
+-- errors --
+invalid-expression 141..143 "or"
+invalid-expression 168..171 "not"
+invalid-expression 215..216 ":"
+invalid-expression 234..235 ")"
+invalid-expression 270..271 ":"

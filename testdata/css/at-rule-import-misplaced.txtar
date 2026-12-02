@@ -1,0 +1,23 @@
+@import must precede every other valid at-rule and style rule except @charset, @layer
+statements and @supports-condition, or it is invalid (css-cascade-5, importing style sheets), and nested in a
+conditional group rule it is invalid too (css-conditional-3, contents of conditional group
+rules: @import must appear at the beginning of a style sheet). After @namespace, after a style
+rule and inside @media are all reported.
+-- input --
+@namespace svg url(http://www.w3.org/2000/svg);
+@import "a.css";
+a { color: red }
+@import "b.css";
+@media print { @import "c.css"; }
+-- tree --
+at-rule 0..47 name 0..10 "@namespace" prelude "svg url(http://www.w3.org/2000/svg)"
+at-rule 48..64 name 48..55 "@import" prelude "\"a.css\""
+rule 65..81 prelude "a" block 68..80
+  declaration 69..79 name 69..74 "color" prelude "red"
+at-rule 82..98 name 82..89 "@import" prelude "\"b.css\""
+at-rule 99..132 name 99..105 "@media" prelude "print" block 113..131
+  at-rule 114..130 name 114..121 "@import" prelude "\"c.css\""
+-- errors --
+misplaced-at-rule 48..64 "@import \"a.css\";"
+misplaced-at-rule 82..98 "@import \"b.css\";"
+misplaced-at-rule 114..130 "@import \"c.css\";"

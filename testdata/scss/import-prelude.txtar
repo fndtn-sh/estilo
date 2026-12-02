@@ -1,0 +1,36 @@
+@import takes a comma-separated list of quoted URLs and url()s, each with optional supports(),
+function and media modifiers in that order (stylesheet.dart:1240-1440). A dynamic import, a
+string that is not a plain CSS URL and has no modifiers, may not stand in a mixin or a control
+rule (1256-1258); a style rule may hold one. Dart Sass compiles the first two rules and the
+import in a style rule, with the files in place, and rejects each later one: a media query list
+after a comma takes no URL, so "n" is no import.
+-- input --
+@import "a", url(b.css) screen;
+@import "c.css" supports(display: grid) layer(d) (min-width: 1px);
+e { @import "f"; }
+@import g;
+@import "h" (i: j) k;
+@import "l" m, "n";
+@mixin o { @import "p"; }
+@if q { @import "r"; }
+@mixin s { @import "t.css"; }
+-- tree --
+at-rule 0..31 name 0..7 "@import" prelude "\"a\", url(b.css) screen"
+at-rule 32..98 name 32..39 "@import" prelude "\"c.css\" supports(display: grid) layer(d) (min-width: 1px)"
+rule 99..117 prelude "e" block 102..116
+  at-rule 103..115 name 103..110 "@import" prelude "\"f\""
+at-rule 118..128 name 118..125 "@import" prelude "g"
+at-rule 129..150 name 129..136 "@import" prelude "\"h\" (i: j) k"
+at-rule 151..170 name 151..158 "@import" prelude "\"l\" m, \"n\""
+at-rule 171..196 name 171..177 "@mixin" prelude "o" block 181..195
+  at-rule 182..194 name 182..189 "@import" prelude "\"p\""
+at-rule 197..219 name 197..200 "@if" prelude "q" block 204..218
+  at-rule 205..217 name 205..212 "@import" prelude "\"r\""
+at-rule 220..249 name 220..226 "@mixin" prelude "s" block 230..248
+  at-rule 231..247 name 231..238 "@import" prelude "\"t.css\""
+-- errors --
+invalid-prelude 126..127 "g"
+invalid-prelude 148..149 "k"
+invalid-expression 166..169 "\"n\""
+misplaced-at-rule 182..194 "@import \"p\";"
+misplaced-at-rule 205..217 "@import \"r\";"

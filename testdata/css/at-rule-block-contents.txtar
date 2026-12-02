@@ -1,0 +1,34 @@
+A descriptor rule takes a <declaration-list> and @keyframes a <qualified-rule-list>, where an
+at-rule is invalid, and a keyframe block takes a <declaration-list>, where a qualified rule is
+invalid (CSS Syntax 3, defining block contents; css-fonts-4, @font-face; css-animations-1,
+declaring keyframes). @media and an unknown at-rule inside them are reported, as is a rule
+inside a keyframe block; @media at the top level still holds what the top level holds.
+-- input --
+@font-face { font-family: x; @media print { src: url(x.woff2) } }
+@font-face { @unknown {} }
+@keyframes spin { @media print { to { opacity: 0 } } }
+@keyframes fade { from { a { color: red } } }
+@media print { @font-face { font-family: y } }
+-- tree --
+at-rule 0..65 name 0..10 "@font-face" block 12..64
+  declaration 13..28 name 13..24 "font-family" prelude "x"
+  at-rule 29..63 name 29..35 "@media" prelude "print" block 43..62
+    declaration 44..61 name 44..47 "src" prelude "url(x.woff2)"
+at-rule 66..92 name 66..76 "@font-face" block 78..91
+  at-rule 79..90 name 79..87 "@unknown" block 89..89
+at-rule 93..147 name 93..103 "@keyframes" prelude "spin" block 110..146
+  at-rule 111..145 name 111..117 "@media" prelude "print" block 125..144
+    rule 126..143 prelude "to" block 130..142
+      declaration 131..141 name 131..138 "opacity" prelude "0"
+at-rule 148..193 name 148..158 "@keyframes" prelude "fade" block 165..192
+  rule 166..191 prelude "from" block 172..190
+    rule 173..189 prelude "a" block 176..188
+      declaration 177..187 name 177..182 "color" prelude "red"
+at-rule 194..240 name 194..200 "@media" prelude "print" block 208..239
+  at-rule 209..238 name 209..219 "@font-face" block 221..237
+    declaration 222..236 name 222..233 "font-family" prelude "y"
+-- errors --
+misplaced-at-rule 29..63 "@media print { src: url(x.woff2) }"
+misplaced-at-rule 79..90 "@unknown {}"
+misplaced-at-rule 111..145 "@media print { to { opacity: 0 } }"
+misplaced-rule 173..189 "a { color: red }"

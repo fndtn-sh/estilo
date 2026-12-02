@@ -1,0 +1,24 @@
+Every trailing ! and flag name of the dialect is split off a value, from the ! through the name,
+in source order, whitespace between them allowed: !default and !global after a variable (Dart
+Sass 1.108.2 stylesheet.dart:281-356) and !important, which Dart Sass reads with whitespace
+(stylesheet.dart:2705-2714). !important is split only as the last flag, as CSS Syntax Level 3
+takes a single trailing !important ("consume a declaration"), so in h the first !important
+stays in the value, as Dart Sass keeps both. Whether a flag may stand where it does is the
+grammar's job. Dart Sass compiles this to "d: e !important; f: g !important; h: i !important
+!important".
+-- input --
+a {
+  $b: 1 !default;
+  $c: 2 !default !global;
+  d: e !important;
+  f: g ! important;
+  h: i !important !important;
+}
+-- tree --
+rule 0..118 prelude "a" block 3..117
+  declaration 6..21 name 6..8 "$b" prelude "1" flag 12..20 "!default"
+  declaration 24..47 name 24..26 "$c" prelude "2" flag 30..38 "!default" flag 39..46 "!global"
+  declaration 50..66 name 50..51 "d" prelude "e" flag 55..65 "!important"
+  declaration 69..86 name 69..70 "f" prelude "g" flag 74..85 "! important"
+  declaration 89..116 name 89..90 "h" prelude "i !important" flag 105..115 "!important"
+-- errors --

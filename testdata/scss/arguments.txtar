@@ -1,0 +1,43 @@
+An argument list holds expressions until a comma, named arguments $name: value after the
+positional ones, each name once, and up to two rest arguments (stylesheet.dart:1925-2022); a
+single = is an operator only in function arguments (2301-2308); var() may leave its second
+argument empty (3111, 2003-2010); a named argument may be a namespaced variable (1943). Dart
+Sass compiles the first two rules and rejects each later
+declaration: a positional argument after a named one, a duplicate name, a double comma, a lone
+comma, = in an @include and an empty second argument before a third.
+-- input --
+a { b: c(1, $d: 2, $e...); f: g($h..., $i...,); j: alpha(opacity=20); k: var(--l, ); }
+n { @include o(p.$q: 1); }
+m { n: o($p: 1, 2); }
+q { r: s($t-u: 1, $t_u: 2); }
+v { w: x(1,,2); }
+y { z: a( , ); }
+b { @include c(d=e); }
+f { g: var(--h, , i); }
+-- tree --
+rule 0..86 prelude "a" block 3..85
+  declaration 4..26 name 4..5 "b" prelude "c(1, $d: 2, $e...)"
+  declaration 27..47 name 27..28 "f" prelude "g($h..., $i...,)"
+  declaration 48..69 name 48..49 "j" prelude "alpha(opacity=20)"
+  declaration 70..84 name 70..71 "k" prelude "var(--l, )"
+rule 87..113 prelude "n" block 90..112
+  at-rule 91..111 name 91..99 "@include" prelude "o(p.$q: 1)"
+rule 114..135 prelude "m" block 117..134
+  declaration 118..133 name 118..119 "n" prelude "o($p: 1, 2)"
+rule 136..165 prelude "q" block 139..164
+  declaration 140..163 name 140..141 "r" prelude "s($t-u: 1, $t_u: 2)"
+rule 166..183 prelude "v" block 169..182
+  declaration 170..181 name 170..171 "w" prelude "x(1,,2)"
+rule 184..200 prelude "y" block 187..199
+  declaration 188..198 name 188..189 "z" prelude "a( , )"
+rule 201..223 prelude "b" block 204..222
+  at-rule 205..221 name 205..213 "@include" prelude "c(d=e)"
+rule 224..247 prelude "f" block 227..246
+  declaration 228..245 name 228..229 "g" prelude "var(--h, , i)"
+-- errors --
+invalid-expression 130..131 "2"
+invalid-expression 154..158 "$t_u"
+invalid-expression 177..178 ","
+invalid-expression 194..195 ","
+invalid-expression 217..218 "="
+invalid-expression 240..241 ","

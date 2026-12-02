@@ -1,0 +1,20 @@
+An at-rule that no CSS module defines stays generic, a zero AtRule: any prelude, an optional
+block read as any block's contents, and any place whose block admits at-rules. A browser drops it as invalid before it checks where the next
+rule stands, so it takes no part in ordering: the @import after it is valid (css-cascade-5,
+importing style sheets: @import precedes all other valid at-rules and style rules).
+-- input --
+@unknown { color: red; a { color: blue } }
+@unknown statement;
+@import "a.css";
+.a { @unknown { color: red } }
+-- tree --
+at-rule 0..42 name 0..8 "@unknown" block 10..41
+  declaration 11..22 name 11..16 "color" prelude "red"
+  rule 23..40 prelude "a" block 26..39
+    declaration 27..38 name 27..32 "color" prelude "blue"
+at-rule 43..62 name 43..51 "@unknown" prelude "statement"
+at-rule 63..79 name 63..70 "@import" prelude "\"a.css\""
+rule 80..110 prelude ".a" block 84..109
+  at-rule 85..108 name 85..93 "@unknown" block 95..107
+    declaration 96..106 name 96..101 "color" prelude "red"
+-- errors --

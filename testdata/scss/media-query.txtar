@@ -1,0 +1,28 @@
+A @media query is a type with an optional modifier and and-joined conditions, not and a
+condition, or conditions joined by and or by or, never both; and, or and not need whitespace
+after them, a condition is a parenthesized SassScript feature, range or condition or an
+interpolation, and a range repeats its comparison only in the same direction
+(stylesheet.dart:4575-4762). Dart Sass compiles the first rule and rejects each later one.
+-- input --
+@media only screen and (min-width: $a + 1px), not print, (1px < width <= 2px), #{$b} and (c) {}
+@media d and(e) {}
+@media (f) and (g) or (h) {}
+@media i or (j) {}
+@media (k) and {}
+@media (1px < width > 2px) {}
+@media (width > = 1px) {}
+-- tree --
+at-rule 0..95 name 0..6 "@media" prelude "only screen and (min-width: $a + 1px), not print, (1px < width <= 2px), #{$b} and (c)" block 94..94
+at-rule 96..114 name 96..102 "@media" prelude "d and(e)" block 113..113
+at-rule 115..143 name 115..121 "@media" prelude "(f) and (g) or (h)" block 142..142
+at-rule 144..162 name 144..150 "@media" prelude "i or (j)" block 161..161
+at-rule 163..180 name 163..169 "@media" prelude "(k) and" block 179..179
+at-rule 181..210 name 181..187 "@media" prelude "(1px < width > 2px)" block 209..209
+at-rule 211..236 name 211..217 "@media" prelude "(width > = 1px)" block 235..235
+-- errors --
+invalid-prelude 108..109 "("
+invalid-prelude 134..136 "or"
+invalid-prelude 156..157 "("
+invalid-prelude 174..177 "and"
+invalid-expression 201..202 ">"
+invalid-expression 227..228 "="

@@ -1,0 +1,30 @@
+@include takes a mixin name, optionally after a namespace and a dot with a public name
+(stylesheet.dart:1447-1451, 5048-5064), optional arguments, and an optional using with a
+parameter list that requires a block (1460-1480). Dart Sass rejects each of the last five: a
+private member, an interpolated name, a second argument list, using without parentheses and
+using without a block. A url(…) is the mixin url and its arguments, not a raw URL.
+-- input --
+@include a;
+@include b.c(1, $d: 2) using ($e, $f: 3) { g: $e; }
+@include url(#{h});
+@include b._h;
+@include #{i};
+@include j() () {}
+@include k using $l {}
+@include m using ($n);
+-- tree --
+at-rule 0..11 name 0..8 "@include" prelude "a"
+at-rule 12..63 name 12..20 "@include" prelude "b.c(1, $d: 2) using ($e, $f: 3)" block 54..62
+  declaration 55..61 name 55..56 "g" prelude "$e"
+at-rule 64..83 name 64..72 "@include" prelude "url(#{h})"
+at-rule 84..98 name 84..92 "@include" prelude "b._h"
+at-rule 99..113 name 99..107 "@include" prelude "#{i}"
+at-rule 114..132 name 114..122 "@include" prelude "j() ()" block 131..131
+at-rule 133..155 name 133..141 "@include" prelude "k using $l" block 154..154
+at-rule 156..178 name 156..164 "@include" prelude "m using ($n)"
+-- errors --
+invalid-prelude 95..97 "_h"
+invalid-prelude 108..110 "#{"
+invalid-prelude 127..128 "("
+invalid-prelude 150..152 "$l"
+missing-block 156..178 "@include m using ($n);"

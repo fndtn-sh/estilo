@@ -1,0 +1,16 @@
+No @layer rule may stand between @import rules: one after an @import makes every later @import
+invalid (css-cascade-5, the @layer statement at-rule: "Any @layer rule that comes after an @import
+or @namespace rule will cause any subsequent @import or @namespace rules to be ignored"), while
+@layer statements before the first @import are valid.
+-- input --
+@layer reset;
+@import "a.css";
+@layer x;
+@import "b.css";
+-- tree --
+at-rule 0..13 name 0..6 "@layer" prelude "reset"
+at-rule 14..30 name 14..21 "@import" prelude "\"a.css\""
+at-rule 31..40 name 31..37 "@layer" prelude "x"
+at-rule 41..57 name 41..48 "@import" prelude "\"b.css\""
+-- errors --
+misplaced-at-rule 41..57 "@import \"b.css\";"

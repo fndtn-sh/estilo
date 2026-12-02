@@ -1,0 +1,17 @@
+@keyframes takes a <qualified-rule-list> of keyframe blocks, where a declaration is invalid
+(css-animations-1, declaring keyframes); a keyframe block holds declarations.
+-- input --
+@keyframes spin {
+  from { transform: rotate(0deg) }
+  opacity: 1;
+  to { transform: rotate(360deg) }
+}
+-- tree --
+at-rule 0..103 name 0..10 "@keyframes" prelude "spin" block 17..102
+  rule 20..52 prelude "from" block 26..51
+    declaration 27..50 name 27..36 "transform" prelude "rotate(0deg)"
+  declaration 55..66 name 55..62 "opacity" prelude "1"
+  rule 69..101 prelude "to" block 73..100
+    declaration 74..99 name 74..83 "transform" prelude "rotate(360deg)"
+-- errors --
+misplaced-declaration 55..66 "opacity: 1;"

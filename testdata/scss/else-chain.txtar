@@ -1,0 +1,43 @@
+@else and @else if continue an @if only right after its block or after an @else if, with
+whitespace and comments between (scss.dart:45-67, stylesheet.dart:1220-1229); @elseif is @else
+if (scss.dart:51-62), and both names match case-sensitively. A standalone @else is not allowed
+(stylesheet.dart:748-749). Dart Sass compiles the first four chains and rejects the @else after
+a ;, the second @else and an @else followed by anything but if; @ELSE is an unknown at-rule.
+-- input --
+@if m {} @else if(n) {} @else {}
+@if a {} @else if b {} @elseif c {} @else {}
+@if d {} /* e */ @else {}
+@if f {}
+// g
+@else {}
+@if h {}; @else {}
+@if i {} @else {} @else {}
+@if j {} @else k {}
+@if l {} @ELSE {}
+-- tree --
+at-rule 0..8 name 0..3 "@if" prelude "m" block 7..7
+at-rule 9..23 name 9..14 "@else" prelude "if(n)" block 22..22
+at-rule 24..32 name 24..29 "@else" block 31..31
+at-rule 33..41 name 33..36 "@if" prelude "a" block 40..40
+at-rule 42..55 name 42..47 "@else" prelude "if b" block 54..54
+at-rule 56..68 name 56..63 "@elseif" prelude "c" block 67..67
+at-rule 69..77 name 69..74 "@else" block 76..76
+at-rule 78..86 name 78..81 "@if" prelude "d" block 85..85
+comment 87..94
+at-rule 95..103 name 95..100 "@else" block 102..102
+at-rule 104..112 name 104..107 "@if" prelude "f" block 111..111
+comment 113..117
+at-rule 118..126 name 118..123 "@else" block 125..125
+at-rule 127..135 name 127..130 "@if" prelude "h" block 134..134
+at-rule 137..145 name 137..142 "@else" block 144..144
+at-rule 146..154 name 146..149 "@if" prelude "i" block 153..153
+at-rule 155..163 name 155..160 "@else" block 162..162
+at-rule 164..172 name 164..169 "@else" block 171..171
+at-rule 173..181 name 173..176 "@if" prelude "j" block 180..180
+at-rule 182..192 name 182..187 "@else" prelude "k" block 191..191
+at-rule 193..201 name 193..196 "@if" prelude "l" block 200..200
+at-rule 202..210 name 202..207 "@ELSE" block 209..209
+-- errors --
+misplaced-at-rule 137..145 "@else {}"
+misplaced-at-rule 164..172 "@else {}"
+invalid-prelude 188..189 "k"

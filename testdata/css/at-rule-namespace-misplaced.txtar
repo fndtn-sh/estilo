@@ -1,0 +1,17 @@
+@namespace must follow @charset and @import and precede every other non-ignored at-rule and style
+rule (css-namespaces-3, syntax); a misplaced one is ignored. After @font-face and nested in a
+style rule are reported.
+-- input --
+@font-face { font-family: x; src: url(x.woff2); }
+@namespace svg url(http://www.w3.org/2000/svg);
+a { @namespace html url(http://www.w3.org/1999/xhtml); }
+-- tree --
+at-rule 0..49 name 0..10 "@font-face" block 12..48
+  declaration 13..28 name 13..24 "font-family" prelude "x"
+  declaration 29..47 name 29..32 "src" prelude "url(x.woff2)"
+at-rule 50..97 name 50..60 "@namespace" prelude "svg url(http://www.w3.org/2000/svg)"
+rule 98..154 prelude "a" block 101..153
+  at-rule 102..152 name 102..112 "@namespace" prelude "html url(http://www.w3.org/1999/xhtml)"
+-- errors --
+misplaced-at-rule 50..97 "@namespace svg url(http://www.w3.org/2000/svg);"
+misplaced-at-rule 102..152 "@namespace html url(http://www.w3.org/1999/xhtml);"

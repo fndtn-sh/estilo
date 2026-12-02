@@ -1,0 +1,14 @@
+Tailwind compiles a style rule inside a keyframe block (tailwindcss v4.3.5 accepts
+"@keyframes k { from { a { color: red } } }"), but a keyframe block takes a <declaration-list>,
+where a qualified rule is invalid and a browser drops it (css-animations-1, declaring keyframes;
+CSS Syntax 3, defining block contents). The CSS at-rules keep their CSS rules in this dialect, so
+estilo reports it, deliberately stricter than Tailwind.
+-- input --
+@keyframes k { from { a { color: red } } }
+-- tree --
+at-rule 0..42 name 0..10 "@keyframes" prelude "k" block 14..41
+  rule 15..40 prelude "from" block 21..39
+    rule 22..38 prelude "a" block 25..37
+      declaration 26..36 name 26..31 "color" prelude "red"
+-- errors --
+misplaced-rule 22..38 "a { color: red }"

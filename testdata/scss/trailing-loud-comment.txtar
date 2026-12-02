@@ -1,0 +1,36 @@
+A /* */ comment between a statement that has no ; and the } or the end of the sheet after it
+is whitespace of that statement in Dart Sass 1.108.2, which skips it before it expects the end
+of the statement (expectStatementSeparator), so the interpolation in it is not parsed; a
+comment after a ; or a block is a statement of its own, whose interpolation is parsed. Dart
+Sass compiles each line but the fifth and sixth, which it rejects with "Expected expression.".
+-- input --
+a { b: c /* #{1 + } */ }
+a { $x: 1 /* #{1 + } */ /* #{1 + } */ }
+@mixin m { } a { @include m /* #{1 + } */ }
+a { b: c; /* #{1 + } */ }
+a { b: c { d: e } /* #{1 + } */ }
+$y: 1 /* #{1 + } */
+-- tree --
+rule 0..24 prelude "a" block 3..23
+  declaration 4..8 name 4..5 "b" prelude "c"
+  comment 9..22
+rule 25..64 prelude "a" block 28..63
+  declaration 29..34 name 29..31 "$x" prelude "1"
+  comment 35..48
+  comment 49..62
+at-rule 65..77 name 65..71 "@mixin" prelude "m" block 75..76
+rule 78..108 prelude "a" block 81..107
+  at-rule 82..92 name 82..90 "@include" prelude "m"
+  comment 93..106
+rule 109..134 prelude "a" block 112..133
+  declaration 113..118 name 113..114 "b" prelude "c"
+  comment 119..132
+rule 135..168 prelude "a" block 138..167
+  declaration 139..152 name 139..140 "b" prelude "c" block 145..151
+    declaration 146..150 name 146..147 "d" prelude "e"
+  comment 153..166
+declaration 169..174 name 169..171 "$y" prelude "1"
+comment 175..188
+-- errors --
+invalid-expression 128..129 "}"
+invalid-expression 162..163 "}"

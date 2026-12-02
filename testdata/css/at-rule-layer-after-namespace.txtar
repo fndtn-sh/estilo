@@ -1,0 +1,14 @@
+No @layer rule may stand between @namespace rules: one after a @namespace makes every later
+@namespace invalid (css-cascade-5, the @layer statement at-rule: "Any @layer rule that comes after
+an @import or @namespace rule will cause any subsequent @import or @namespace rules to be
+ignored").
+-- input --
+@namespace svg url(http://www.w3.org/2000/svg);
+@layer x;
+@namespace html url(http://www.w3.org/1999/xhtml);
+-- tree --
+at-rule 0..47 name 0..10 "@namespace" prelude "svg url(http://www.w3.org/2000/svg)"
+at-rule 48..57 name 48..54 "@layer" prelude "x"
+at-rule 58..108 name 58..68 "@namespace" prelude "html url(http://www.w3.org/1999/xhtml)"
+-- errors --
+misplaced-at-rule 58..108 "@namespace html url(http://www.w3.org/1999/xhtml);"

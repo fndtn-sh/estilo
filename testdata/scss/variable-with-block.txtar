@@ -1,0 +1,10 @@
+A variable value is a SassScript expression, which a { ends (Dart Sass 1.108.2
+stylesheet.dart:2433-2434), so $b: c { d: e } is no declaration and no rule: Dart Sass reports
+expected ";". estilo drops it through its block as an invalid declaration.
+-- input --
+a { $b: c { d: e } f: g }
+-- tree --
+rule 0..25 prelude "a" block 3..24
+  declaration 19..23 name 19..20 "f" prelude "g"
+-- errors --
+invalid-declaration 4..18 "$b: c { d: e }"

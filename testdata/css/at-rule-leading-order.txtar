@@ -1,0 +1,26 @@
+The leading at-rules in their order are valid: @charset as the first bytes (CSS Syntax 3, the
+@charset rule), @layer statements before @import and @namespace (css-cascade-5, the @layer
+statement at-rule), @import before every other rule (css-cascade-5, importing style sheets) and
+@namespace after them (css-namespaces-3, syntax). A @layer statement may also stand after style
+rules and nested in one (css-cascade-5: everywhere @layer blocks are allowed).
+-- input --
+@charset "utf-8";
+@layer reset, base;
+@import "a.css" layer(reset);
+@import url(b.css) screen;
+@namespace svg url(http://www.w3.org/2000/svg);
+a { color: red }
+@layer components;
+.b { @layer nested; }
+-- tree --
+at-rule 0..17 name 0..8 "@charset" prelude "\"utf-8\""
+at-rule 18..37 name 18..24 "@layer" prelude "reset, base"
+at-rule 38..67 name 38..45 "@import" prelude "\"a.css\" layer(reset)"
+at-rule 68..94 name 68..75 "@import" prelude "url(b.css) screen"
+at-rule 95..142 name 95..105 "@namespace" prelude "svg url(http://www.w3.org/2000/svg)"
+rule 143..159 prelude "a" block 146..158
+  declaration 147..157 name 147..152 "color" prelude "red"
+at-rule 160..178 name 160..166 "@layer" prelude "components"
+rule 179..200 prelude ".b" block 183..199
+  at-rule 184..198 name 184..190 "@layer" prelude "nested"
+-- errors --

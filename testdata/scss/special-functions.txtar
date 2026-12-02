@@ -1,0 +1,23 @@
+element(), expression(), type(), vendor-prefixed calc() and expression(), and progid:…() hold
+raw text with interpolation, up to their ) and no ; outside brackets (stylesheet.dart:3422-3549);
+progid: is followed by letters and dots only (3492-3501). url() holds a raw URL or, failing
+that, arguments (3531-3535, 3557-3642). Dart Sass compiles the first rule and rejects each
+later declaration.
+-- input --
+a { b: element(#c) expression(d + e) type(f g) -webkit-calc(1px+2px) progid:DXImage.Alpha(opacity=20) url(h.png) url("i" + "j"); }
+k { l: element(m; n); }
+o { p: -moz-calc(#{1 + }); }
+q { r: progid:s.t2(); }
+-- tree --
+rule 0..130 prelude "a" block 3..129
+  declaration 4..128 name 4..5 "b" prelude "element(#c) expression(d + e) type(f g) -webkit-calc(1px+2px) progid:DXImage.Alpha(opacity=20) url(h.png) url(\"i\" + \"j\")"
+rule 131..154 prelude "k" block 134..153
+  declaration 135..152 name 135..136 "l" prelude "element(m; n)"
+rule 155..183 prelude "o" block 158..182
+  declaration 159..181 name 159..160 "p" prelude "-moz-calc(#{1 + })"
+rule 184..207 prelude "q" block 187..206
+  declaration 188..205 name 188..189 "r" prelude "progid:s.t2()"
+-- errors --
+invalid-expression 147..148 ";"
+invalid-expression 178..179 "}"
+invalid-expression 191..197 "progid"

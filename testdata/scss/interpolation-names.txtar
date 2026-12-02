@@ -1,0 +1,22 @@
+A property name is an interpolated identifier (Dart Sass 1.108.2 stylesheet.dart:4034-4111):
+identifiers, interpolations, a leading - before #{, and the name characters after a } that
+tokenize as a - or a number, so the name spans all of them. --#{c} is a custom property. Dart
+Sass compiles this to "b-top: 1px; --c: d; e-f: g; -h-i: j; k-l: m; n1: o".
+-- input --
+a {
+  #{b}-top: 1px;
+  --#{c}: d;
+  e-#{f}: g;
+  -#{h}-i: j;
+  #{k}-#{l}: m;
+  #{n}1: o;
+}
+-- tree --
+rule 0..90 prelude "a" block 3..89
+  declaration 6..20 name 6..14 "#{b}-top" prelude "1px"
+  declaration 23..33 name 23..29 "--#{c}" prelude "d"
+  declaration 36..46 name 36..42 "e-#{f}" prelude "g"
+  declaration 49..60 name 49..56 "-#{h}-i" prelude "j"
+  declaration 63..76 name 63..72 "#{k}-#{l}" prelude "m"
+  declaration 79..88 name 79..84 "#{n}1" prelude "o"
+-- errors --

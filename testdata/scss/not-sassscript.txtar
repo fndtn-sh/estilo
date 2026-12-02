@@ -1,0 +1,19 @@
+What Dart Sass does not read as SassScript is not checked as such: a custom-property value is raw
+text with interpolation (stylesheet.dart:463-484), a style rule's selector raw text up to its {
+(scss.dart:21, stylesheet.dart:3677-3768, parsed only at evaluation) and an unknown at-rule's
+prelude raw text (1810-1845). Dart Sass compiles all of this; a ! in a selector ends it before its
+{ (3719-3720) and is rejected.
+-- input --
+a { --b: 1 + ; --c: {d: e} ~ ? !important; }
+f:not(.g) > h ~ i + j, k:nth-child(2n + 1) {}
+@l 1 + ~ ? m;
+n !o {}
+-- tree --
+rule 0..44 prelude "a" block 3..43
+  declaration 4..14 name 4..7 "--b" prelude "1 +"
+  declaration 15..42 name 15..18 "--c" prelude "{d: e} ~ ?" flag 31..41 "!important"
+rule 45..90 prelude "f:not(.g) > h ~ i + j, k:nth-child(2n + 1)" block 89..89
+at-rule 91..104 name 91..93 "@l" prelude "1 + ~ ? m"
+rule 105..112 prelude "n !o" block 111..111
+-- errors --
+invalid-rule 107..108 "!"

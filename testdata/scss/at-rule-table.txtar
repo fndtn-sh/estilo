@@ -1,0 +1,44 @@
+Dart Sass 1.108.2 dispatches at-rules by their name as written (stylesheet.dart:739-788):
+@mixin, @function, @at-root, @if, @else, @each, @for, @while, @media and @supports require a
+block (scss.dart:70-71, children expects {), and @use, @forward, @import, @return, @debug,
+@warn, @error, @extend and @content take none (expectStatementSeparator, scss.dart:24-29). The
+other CSS at-rules are unknown rules with an optional block that holds anything
+(stylesheet.dart:1810-1845), so @font-face holding a style rule, @keyframes holding a
+declaration and a nested @import compile; @include takes an optional block. @MEDIA is not
+@media, as the names match case-sensitively once their escapes are decoded; @-moz-document
+requires a block too (1563-1645).
+-- input --
+@mixin a;
+@if b;
+@use "c" {}
+@debug d {}
+@font-face { e { f: g } }
+@keyframes h { i: j }
+@MEDIA k;
+@include l;
+@include l { m: n }
+.o { @import "p"; }
+@-moz-document url(q);
+-- tree --
+at-rule 0..9 name 0..6 "@mixin" prelude "a"
+at-rule 10..16 name 10..13 "@if" prelude "b"
+at-rule 17..28 name 17..21 "@use" prelude "\"c\"" block 27..27
+at-rule 29..40 name 29..35 "@debug" prelude "d" block 39..39
+at-rule 41..66 name 41..51 "@font-face" block 53..65
+  rule 54..64 prelude "e" block 57..63
+    declaration 58..62 name 58..59 "f" prelude "g"
+at-rule 67..88 name 67..77 "@keyframes" prelude "h" block 81..87
+  declaration 82..86 name 82..83 "i" prelude "j"
+at-rule 89..98 name 89..95 "@MEDIA" prelude "k"
+at-rule 99..110 name 99..107 "@include" prelude "l"
+at-rule 111..130 name 111..119 "@include" prelude "l" block 123..129
+  declaration 124..128 name 124..125 "m" prelude "n"
+rule 131..150 prelude ".o" block 135..149
+  at-rule 136..148 name 136..143 "@import" prelude "\"p\""
+at-rule 151..173 name 151..165 "@-moz-document" prelude "url(q)"
+-- errors --
+missing-block 0..9 "@mixin a;"
+missing-block 10..16 "@if b;"
+unexpected-block 17..28 "@use \"c\" {}"
+unexpected-block 29..40 "@debug d {}"
+missing-block 151..173 "@-moz-document url(q);"

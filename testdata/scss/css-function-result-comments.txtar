@@ -1,0 +1,24 @@
+Dart Sass 1.108.2 reads the value of result in a plain CSS @function raw with silent comments
+off (stylesheet.dart:463-484), at any depth of the function's block and whatever the case of
+@function and result (unknownAtRule sets _inPlainCssFunction for every unknown at-rule named
+function, ASCII case-insensitively), so // is part of the value. Dart Sass compiles all four
+rules, keeping "result: 1 // 2;" in each; resultx is not raw, so its // starts a comment.
+-- input --
+@function --f() { result: 1 // 2; }
+@function --g() { @media x { a { result: 1 // 2; } } }
+@FUNCTION --h() { RESULT: 1 // 2; }
+@function --i() { re\73 ult: 1 // 2; resultx: 1 // 2
+; }
+-- tree --
+at-rule 0..35 name 0..9 "@function" prelude "--f()" block 17..34
+  declaration 18..33 name 18..24 "result" prelude "1 // 2"
+at-rule 36..90 name 36..45 "@function" prelude "--g()" block 53..89
+  at-rule 54..88 name 54..60 "@media" prelude "x" block 64..87
+    rule 65..86 prelude "a" block 68..85
+      declaration 69..84 name 69..75 "result" prelude "1 // 2"
+at-rule 91..126 name 91..100 "@FUNCTION" prelude "--h()" block 108..125
+  declaration 109..124 name 109..115 "RESULT" prelude "1 // 2"
+at-rule 127..183 name 127..136 "@function" prelude "--i()" block 144..182
+  declaration 145..163 name 145..154 "re\\73 ult" prelude "1 // 2"
+  declaration 164..181 name 164..171 "resultx" prelude "1"
+-- errors --

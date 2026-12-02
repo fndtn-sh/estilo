@@ -1,0 +1,13 @@
+The css dialect reads no declaration at the top level: color: red; there is the start of a
+qualified rule (CSS Syntax 3, consume a qualified rule), and with no { after it the source ends
+it and it is dropped, which is reported. Inside a block, --color-*: initial is not a declaration
+in CSS, because * is not part of an ident, so it is dropped too; only Tailwind reads it.
+-- input --
+a { --color-*: initial; b: c }
+color: red;
+-- tree --
+rule 0..30 prelude "a" block 3..29
+  declaration 24..28 name 24..25 "b" prelude "c"
+-- errors --
+invalid-declaration 4..22 "--color-*: initial"
+invalid-rule 31..42 "color: red;"

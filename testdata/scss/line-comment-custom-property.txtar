@@ -1,0 +1,23 @@
+A custom property value is raw text, read without silent comments (Dart Sass 1.108.2
+stylesheet.dart:463-484, _interpolatedDeclarationValue with silentComments: false), so // is two
+delims and the ; after it still ends the value; brackets nest, and the value ends at a ; or }
+outside them. Inside an interpolation the value is SassScript, where // is a comment
+(stylesheet.dart:4116-4129). Dart Sass compiles this to "--x: a // b; --y: 1 // d;
+--z: { e // f } // g; --w: (h; i) // j; k: l;".
+-- input --
+a {
+  --x: a // b;
+  --y: #{1 // c
+  } // d;
+  --z: { e // f } // g;
+  --w: (h; i) // j;
+  k: l;
+}
+-- tree --
+rule 0..98 prelude "a" block 3..97
+  declaration 6..18 name 6..9 "--x" prelude "a // b"
+  declaration 21..44 name 21..24 "--y" prelude "#{1 // c\n  } // d"
+  declaration 47..68 name 47..50 "--z" prelude "{ e // f } // g"
+  declaration 71..88 name 71..74 "--w" prelude "(h; i) // j"
+  declaration 91..96 name 91..92 "k" prelude "l"
+-- errors --

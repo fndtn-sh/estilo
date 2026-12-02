@@ -1,0 +1,58 @@
+A conditional group rule, a @layer block and @starting-style take a <rule-list> at the top level,
+where declarations are invalid, and <block-contents> nested in a style rule, where they apply to
+the parent (css-conditional-3, contents of conditional group rules; css-nesting-1, nesting other
+at-rules; css-transitions-2, the @starting-style rule). Their contents follow the block around
+them through any depth. @scope takes <block-contents> everywhere, declarations included
+(css-cascade-6, syntax of @scope and scoped declarations).
+-- input --
+@media screen { color: red; a { color: blue } }
+@supports (display: grid) { @media print { margin: 0 } }
+@layer base { padding: 0 }
+@starting-style { opacity: 0 }
+@container (width > 40em) { a { color: red } }
+@scope (.card) { color: red; img { border: 0 } }
+.a {
+  @media screen { color: red; b { color: blue } }
+  @supports (display: grid) { @media print { margin: 0 } }
+  @layer base { padding: 0 }
+  @starting-style { opacity: 0 }
+  @container (width > 40em) { color: red }
+}
+-- tree --
+at-rule 0..47 name 0..6 "@media" prelude "screen" block 15..46
+  declaration 16..27 name 16..21 "color" prelude "red"
+  rule 28..45 prelude "a" block 31..44
+    declaration 32..43 name 32..37 "color" prelude "blue"
+at-rule 48..104 name 48..57 "@supports" prelude "(display: grid)" block 75..103
+  at-rule 76..102 name 76..82 "@media" prelude "print" block 90..101
+    declaration 91..100 name 91..97 "margin" prelude "0"
+at-rule 105..131 name 105..111 "@layer" prelude "base" block 118..130
+  declaration 119..129 name 119..126 "padding" prelude "0"
+at-rule 132..162 name 132..147 "@starting-style" block 149..161
+  declaration 150..160 name 150..157 "opacity" prelude "0"
+at-rule 163..209 name 163..173 "@container" prelude "(width > 40em)" block 190..208
+  rule 191..207 prelude "a" block 194..206
+    declaration 195..205 name 195..200 "color" prelude "red"
+at-rule 210..258 name 210..216 "@scope" prelude "(.card)" block 226..257
+  declaration 227..238 name 227..232 "color" prelude "red"
+  rule 239..256 prelude "img" block 244..255
+    declaration 245..254 name 245..251 "border" prelude "0"
+rule 259..479 prelude ".a" block 263..478
+  at-rule 266..313 name 266..272 "@media" prelude "screen" block 281..312
+    declaration 282..293 name 282..287 "color" prelude "red"
+    rule 294..311 prelude "b" block 297..310
+      declaration 298..309 name 298..303 "color" prelude "blue"
+  at-rule 316..372 name 316..325 "@supports" prelude "(display: grid)" block 343..371
+    at-rule 344..370 name 344..350 "@media" prelude "print" block 358..369
+      declaration 359..368 name 359..365 "margin" prelude "0"
+  at-rule 375..401 name 375..381 "@layer" prelude "base" block 388..400
+    declaration 389..399 name 389..396 "padding" prelude "0"
+  at-rule 404..434 name 404..419 "@starting-style" block 421..433
+    declaration 422..432 name 422..429 "opacity" prelude "0"
+  at-rule 437..477 name 437..447 "@container" prelude "(width > 40em)" block 464..476
+    declaration 465..475 name 465..470 "color" prelude "red"
+-- errors --
+misplaced-declaration 16..27 "color: red;"
+misplaced-declaration 91..100 "margin: 0"
+misplaced-declaration 119..129 "padding: 0"
+misplaced-declaration 150..160 "opacity: 0"

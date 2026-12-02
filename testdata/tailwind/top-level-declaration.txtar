@@ -1,0 +1,7 @@
+Tailwind reads name: value; outside any rule as a declaration (Dialect.TopLevelDeclarations),
+where CSS would read an invalid rule.
+-- input --
+--color: red;
+-- tree --
+declaration 0..13 name 0..7 "--color" prelude "red"
+-- errors --

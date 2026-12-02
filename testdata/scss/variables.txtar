@@ -1,0 +1,19 @@
+A variable declaration is a $name, a colon and a value, at the top level and nested (Dart Sass
+1.108.2 scss.dart:76-77, 111-112; stylesheet.dart:281-356). Its name spans the variable, and its
+trailing flags are split off. Dart Sass compiles this to "a { i: 1; }".
+-- input --
+@use "sass:math";
+$a: 1 !default !global;
+$b_c: math.$pi;
+a {
+  $d: (e: f, g: h) !default;
+  i: $a;
+}
+-- tree --
+at-rule 0..17 name 0..4 "@use" prelude "\"sass:math\""
+declaration 18..41 name 18..20 "$a" prelude "1" flag 24..32 "!default" flag 33..40 "!global"
+declaration 42..57 name 42..46 "$b_c" prelude "math.$pi"
+rule 58..101 prelude "a" block 61..100
+  declaration 64..90 name 64..66 "$d" prelude "(e: f, g: h)" flag 81..89 "!default"
+  declaration 93..99 name 93..94 "i" prelude "$a"
+-- errors --

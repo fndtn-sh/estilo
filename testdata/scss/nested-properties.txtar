@@ -1,0 +1,36 @@
+Dart Sass 1.108.2 _declarationOrBuffer (stylesheet.dart:409-539): with no whitespace after the
+colon and an identifier next, a value followed by { is a selector (b:c, d::e is one at once);
+with whitespace, it is a declaration whose block holds nested properties (b: c, margin: 1px),
+also without a value (font: { … }); followed by ; it is a declaration (c:hover). Inside a
+nested-property block every statement is a declaration (_propertyOrVariableDeclaration,
+stylesheet.dart:643-684), so i:j { … } nests too. Dart Sass compiles this to "a b:c { d: e }
+a { b: c; b-d: e; font-family: x; font-size: y; margin: 1px; margin-top: 2px; c: hover }
+a d::e { f: g } a { h-i: j; h-i-k: l }".
+-- input --
+a {
+  b:c { d: e }
+  b: c { d: e }
+  font: { family: x; size: y; }
+  margin: 1px { top: 2px }
+  c:hover;
+  d::e { f: g }
+  h: { i:j { k: l } }
+}
+-- tree --
+rule 0..144 prelude "a" block 3..143
+  rule 6..18 prelude "b:c" block 11..17
+    declaration 12..16 name 12..13 "d" prelude "e"
+  declaration 21..34 name 21..22 "b" prelude "c" block 27..33
+    declaration 28..32 name 28..29 "d" prelude "e"
+  declaration 37..66 name 37..41 "font" block 44..65
+    declaration 45..55 name 45..51 "family" prelude "x"
+    declaration 56..64 name 56..60 "size" prelude "y"
+  declaration 69..93 name 69..75 "margin" prelude "1px" block 82..92
+    declaration 83..91 name 83..86 "top" prelude "2px"
+  declaration 96..104 name 96..97 "c" prelude "hover"
+  rule 107..120 prelude "d::e" block 113..119
+    declaration 114..118 name 114..115 "f" prelude "g"
+  declaration 123..142 name 123..124 "h" block 127..141
+    declaration 128..140 name 128..129 "i" prelude "j" block 133..139
+      declaration 134..138 name 134..135 "k" prelude "l"
+-- errors --

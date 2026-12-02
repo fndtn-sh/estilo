@@ -1,0 +1,40 @@
+At the top level @charset is the text @charset, whitespace, a quoted string and nothing else,
+not even whitespace before its ; (stylesheet.dart:150-154), while a nested @charset is an
+unknown at-rule. @-moz-document takes url() and url-prefix() with a raw URL or a string, domain()
+likewise, regexp() with a string, and interpolations, comma-separated and case-sensitive, and
+its block holds what the block around it holds (1563-1645). Dart Sass compiles the first three
+lines and rejects each later one. estilo also reports @charset "a" followed by whitespace and a
+style rule with no ; between, which Dart Sass compiles, as the tree reads the two as one
+at-rule.
+-- input --
+@charset "utf-8";
+a { @charset b; }
+@-moz-document url-prefix(), domain(c.com), url-prefix("d"), regexp("e"), #{f} {}
+@charset g;
+@charsetx "h";
+@charset "i" ;
+@-moz-document j() {}
+@-moz-document regexp(k) {}
+@-moz-document URL(l) {}
+@-moz-document url(m) { n: o; }
+-- tree --
+at-rule 0..17 name 0..8 "@charset" prelude "\"utf-8\""
+rule 18..35 prelude "a" block 21..34
+  at-rule 22..33 name 22..30 "@charset" prelude "b"
+at-rule 36..117 name 36..50 "@-moz-document" prelude "url-prefix(), domain(c.com), url-prefix(\"d\"), regexp(\"e\"), #{f}" block 116..116
+at-rule 118..129 name 118..126 "@charset" prelude "g"
+at-rule 130..144 name 130..139 "@charsetx" prelude "\"h\""
+at-rule 145..159 name 145..153 "@charset" prelude "\"i\""
+at-rule 160..181 name 160..174 "@-moz-document" prelude "j()" block 180..180
+at-rule 182..209 name 182..196 "@-moz-document" prelude "regexp(k)" block 208..208
+at-rule 210..234 name 210..224 "@-moz-document" prelude "URL(l)" block 233..233
+at-rule 235..266 name 235..249 "@-moz-document" prelude "url(m)" block 258..265
+  declaration 259..264 name 259..260 "n" prelude "o"
+-- errors --
+invalid-prelude 127..128 "g"
+invalid-prelude 140..143 "\"h\""
+invalid-prelude 154..157 "\"i\""
+invalid-prelude 175..176 "j"
+invalid-prelude 204..205 "k"
+invalid-prelude 225..231 "URL(l)"
+misplaced-declaration 259..264 "n: o;"

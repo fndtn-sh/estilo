@@ -1,0 +1,16 @@
+An at-rule name is @ and an interpolated identifier (Dart Sass 1.108.2 stylesheet.dart:730), so
+the name spans its interpolations, and @ before #{ starts an at-rule; a prelude holds
+interpolation too (stylesheet.dart:1817-1822, 4679-4686). Dart Sass compiles this to
+"@foo a { b: c } @foo-d e; @media screen { f { g: h } }".
+-- input --
+@#{"foo"} a { b: c }
+@foo-#{d} e;
+@media #{"screen"} { f { g: h } }
+-- tree --
+at-rule 0..20 name 0..9 "@#{\"foo\"}" prelude "a" block 13..19
+  declaration 14..18 name 14..15 "b" prelude "c"
+at-rule 21..33 name 21..30 "@foo-#{d}" prelude "e"
+at-rule 34..67 name 34..40 "@media" prelude "#{\"screen\"}" block 54..66
+  rule 55..65 prelude "f" block 58..64
+    declaration 59..63 name 59..60 "g" prelude "h"
+-- errors --

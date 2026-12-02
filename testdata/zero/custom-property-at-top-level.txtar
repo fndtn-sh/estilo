@@ -1,0 +1,9 @@
+At the top level a qualified rule whose prelude starts with a custom property name and a colon
+consumes its block and is dropped (CSS Syntax 3, consume a qualified rule), so --x:hover { … } is
+invalid everywhere; the drop is reported. The rule after it is read as usual.
+-- input --
+--x: {a: b} c {}
+-- tree --
+rule 12..16 prelude "c" block 15..15
+-- errors --
+invalid-rule 0..11 "--x: {a: b}"

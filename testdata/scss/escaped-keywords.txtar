@@ -1,0 +1,29 @@
+Dart Sass decodes escapes before it compares an identifier with if, not, true, false, null, the
+color names and the special functions (asPlainIdentifier, stylesheet.dart:3017-3095, 3422-3550), and
+peekCharOrEscape and scanIdentifier decode the and and or operators (2278, 2381-2385). Dart Sass
+compiles the first three lines, an if(), a vendored calc() and a progid: function, and rejects each
+later one: a not without an operand, and an and and an or without a right operand.
+-- input --
+a { b: \69 f(css(): c; else: d); }
+e { f: -moz-\63 alc(1 +); }
+g { h: \70rogid:a.b(1); }
+i { j: \6eot; }
+k { l: 1 \61nd; }
+m { n: 1 \6fr; }
+-- tree --
+rule 0..34 prelude "a" block 3..33
+  declaration 4..32 name 4..5 "b" prelude "\\69 f(css(): c; else: d)"
+rule 35..62 prelude "e" block 38..61
+  declaration 39..60 name 39..40 "f" prelude "-moz-\\63 alc(1 +)"
+rule 63..88 prelude "g" block 66..87
+  declaration 67..86 name 67..68 "h" prelude "\\70rogid:a.b(1)"
+rule 89..104 prelude "i" block 92..103
+  declaration 93..102 name 93..94 "j" prelude "\\6eot"
+rule 105..122 prelude "k" block 108..121
+  declaration 109..120 name 109..110 "l" prelude "1 \\61nd"
+rule 123..139 prelude "m" block 126..138
+  declaration 127..137 name 127..128 "n" prelude "1 \\6fr"
+-- errors --
+invalid-expression 96..101 "\\6eot"
+invalid-expression 114..119 "\\61nd"
+invalid-expression 132..136 "\\6fr"

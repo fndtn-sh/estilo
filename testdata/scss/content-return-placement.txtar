@@ -1,0 +1,35 @@
+@content stands only inside a @mixin, at any depth (stylesheet.dart:912-918), and @return only
+in a @function body, at any depth of its control rules (774-775, 848). Dart Sass compiles the
+mixin and the function, and rejects the @content outside a mixin, the @return in a mixin and
+the @return in a style rule. @content takes optional arguments and no block.
+-- input --
+@mixin a { @content; b { @content(1, $c: 2); } @include d { @content; } }
+@function e() { @if f { @return 1; } @return 2; }
+g { @content; }
+@mixin h { @return 1; }
+i { @return 2; }
+@mixin j { @content {} }
+-- tree --
+at-rule 0..73 name 0..6 "@mixin" prelude "a" block 10..72
+  at-rule 11..20 name 11..19 "@content"
+  rule 21..46 prelude "b" block 24..45
+    at-rule 25..44 name 25..33 "@content" prelude "(1, $c: 2)"
+  at-rule 47..71 name 47..55 "@include" prelude "d" block 59..70
+    at-rule 60..69 name 60..68 "@content"
+at-rule 74..123 name 74..83 "@function" prelude "e()" block 89..122
+  at-rule 90..110 name 90..93 "@if" prelude "f" block 97..109
+    at-rule 98..108 name 98..105 "@return" prelude "1"
+  at-rule 111..121 name 111..118 "@return" prelude "2"
+rule 124..139 prelude "g" block 127..138
+  at-rule 128..137 name 128..136 "@content"
+at-rule 140..163 name 140..146 "@mixin" prelude "h" block 150..162
+  at-rule 151..161 name 151..158 "@return" prelude "1"
+rule 164..180 prelude "i" block 167..179
+  at-rule 168..178 name 168..175 "@return" prelude "2"
+at-rule 181..205 name 181..187 "@mixin" prelude "j" block 191..204
+  at-rule 192..203 name 192..200 "@content" block 202..202
+-- errors --
+misplaced-at-rule 128..137 "@content;"
+misplaced-at-rule 151..161 "@return 1;"
+misplaced-at-rule 168..178 "@return 2;"
+unexpected-block 192..203 "@content {}"

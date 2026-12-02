@@ -1,0 +1,18 @@
+The exact identifier \0, used in CSS hacks, is a plain string that ends at its escape
+(stylesheet.dart:3023-3027), so a number may follow it and a namespace dot may not. Dart Sass
+compiles the first line and rejects each later one with Expected digit.
+-- input --
+a { b: \0.5; c: \0 .5; }
+d { e: \0.$x; }
+f { g: \0.f(1); }
+-- tree --
+rule 0..24 prelude "a" block 3..23
+  declaration 4..12 name 4..5 "b" prelude "\\0.5"
+  declaration 13..22 name 13..14 "c" prelude "\\0 .5"
+rule 25..40 prelude "d" block 28..39
+  declaration 29..38 name 29..30 "e" prelude "\\0.$x"
+rule 41..58 prelude "f" block 44..57
+  declaration 45..56 name 45..46 "g" prelude "\\0.f(1)"
+-- errors --
+invalid-expression 34..35 "."
+invalid-expression 50..51 "."

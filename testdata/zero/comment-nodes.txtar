@@ -1,0 +1,14 @@
+A comment between the items of the top level or of a block is a comment node; a comment inside
+a prelude or a value is only a token. A declaration that no ; ends stops at its last token that
+is not whitespace or a comment, so a comment after it is a node of the block.
+-- input --
+/* a */ b /* c */ { /* d */ e: f /* g */; h: i /* j */ } /* k */
+-- tree --
+comment 0..7
+rule 8..56 prelude "b" block 19..55
+  comment 20..27
+  declaration 28..41 name 28..29 "e" prelude "f"
+  declaration 42..46 name 42..43 "h" prelude "i"
+  comment 47..54
+comment 57..64
+-- errors --

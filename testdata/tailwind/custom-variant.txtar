@@ -1,0 +1,76 @@
+Tailwind throws on a nested @custom-variant (tailwindcss v4.3.5
+packages/tailwindcss/src/index.ts:354, "`@custom-variant` cannot be nested."), in a style rule or
+in @media alike; on one with both a selector and a body (index.ts:366); and on one with neither
+(index.ts:372), where the selector is the second space-separated part of its prelude
+(segment(node.params, ' ')) and the body is what its block holds besides comments. Tailwind's
+parser collapses whitespace but keeps a space on each side of a comment, so x /**/ (&:hover) has
+an empty selector. A top-level @variant with no body or holding @slot is a @custom-variant
+(index.ts:311-345). The selector form, the body form, an empty {} after a selector and a
+top-level @variant with a body that holds no @slot are valid. Tailwind removes the body of a
+custom variant from the sheet and uses it only as a template that it emits as written
+(index.ts:446-453), so its checks of @apply, @theme and @keyframes skip that body:
+"@custom-variant j { @apply flex --m; @theme { color: red } @slot; }" compiles, the variant used
+or not.
+-- input --
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant hocus { &:hover, &:focus { @slot; } }
+@custom-variant spaced  (&:hover);
+@custom-variant empty-body (&:hover) {}
+@variant selector-form (&:focus);
+@variant dark { .a { color: white } }
+.a { @custom-variant b (&:hover); }
+@media print { @custom-variant c (&:focus); }
+@custom-variant d;
+@custom-variant e {}
+@custom-variant f (&:hover) { &:focus { @slot; } }
+@custom-variant g /**/ (&:hover);
+@variant h;
+@variant i (&:hover) { &:focus { @slot; } }
+@custom-variant j { @apply flex --m; @theme { color: red } @keyframes k { to { @apply flex; } } @slot; }
+@variant k { &:hover { @apply flex --m; @slot; } }
+-- tree --
+at-rule 0..47 name 0..15 "@custom-variant" prelude "dark (&:where(.dark, .dark *))"
+at-rule 48..101 name 48..63 "@custom-variant" prelude "hocus" block 71..100
+  rule 72..99 prelude "&:hover, &:focus" block 90..98
+    at-rule 91..97 name 91..96 "@slot"
+at-rule 102..136 name 102..117 "@custom-variant" prelude "spaced  (&:hover)"
+at-rule 137..176 name 137..152 "@custom-variant" prelude "empty-body (&:hover)" block 175..175
+at-rule 177..210 name 177..185 "@variant" prelude "selector-form (&:focus)"
+at-rule 211..248 name 211..219 "@variant" prelude "dark" block 226..247
+  rule 227..246 prelude ".a" block 231..245
+    declaration 232..244 name 232..237 "color" prelude "white"
+rule 249..284 prelude ".a" block 253..283
+  at-rule 254..282 name 254..269 "@custom-variant" prelude "b (&:hover)"
+at-rule 285..330 name 285..291 "@media" prelude "print" block 299..329
+  at-rule 300..328 name 300..315 "@custom-variant" prelude "c (&:focus)"
+at-rule 331..349 name 331..346 "@custom-variant" prelude "d"
+at-rule 350..370 name 350..365 "@custom-variant" prelude "e" block 369..369
+at-rule 371..421 name 371..386 "@custom-variant" prelude "f (&:hover)" block 400..420
+  rule 401..419 prelude "&:focus" block 410..418
+    at-rule 411..417 name 411..416 "@slot"
+at-rule 422..455 name 422..437 "@custom-variant" prelude "g /**/ (&:hover)"
+at-rule 456..467 name 456..464 "@variant" prelude "h"
+at-rule 468..511 name 468..476 "@variant" prelude "i (&:hover)" block 490..510
+  rule 491..509 prelude "&:focus" block 500..508
+    at-rule 501..507 name 501..506 "@slot"
+at-rule 512..616 name 512..527 "@custom-variant" prelude "j" block 531..615
+  at-rule 532..548 name 532..538 "@apply" prelude "flex --m"
+  at-rule 549..570 name 549..555 "@theme" block 557..569
+    declaration 558..568 name 558..563 "color" prelude "red"
+  at-rule 571..607 name 571..581 "@keyframes" prelude "k" block 585..606
+    rule 586..605 prelude "to" block 590..604
+      at-rule 591..603 name 591..597 "@apply" prelude "flex"
+  at-rule 608..614 name 608..613 "@slot"
+at-rule 617..667 name 617..625 "@variant" prelude "k" block 629..666
+  rule 630..665 prelude "&:hover" block 639..664
+    at-rule 640..656 name 640..646 "@apply" prelude "flex --m"
+    at-rule 657..663 name 657..662 "@slot"
+-- errors --
+misplaced-at-rule 254..282 "@custom-variant b (&:hover);"
+misplaced-at-rule 300..328 "@custom-variant c (&:focus);"
+missing-block 331..349 "@custom-variant d;"
+missing-block 350..370 "@custom-variant e {}"
+unexpected-block 371..421 "@custom-variant f (&:hover) { &:focus { @slot; } }"
+missing-block 422..455 "@custom-variant g /**/ (&:hover);"
+missing-block 456..467 "@variant h;"
+unexpected-block 468..511 "@variant i (&:hover) { &:focus { @slot; } }"

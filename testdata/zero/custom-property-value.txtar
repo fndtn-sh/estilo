@@ -1,0 +1,12 @@
+A custom property accepts any value (CSS Syntax 3, consume a declaration): a {} block among
+other values, a ; inside any block, an empty value, and a value that is only the important flag.
+The value still ends at a ; outside blocks or at the } of the block around it.
+-- input --
+a { --x: {a; b} c [;] f(;); --y:; --z: !important; --w: x }
+-- tree --
+rule 0..59 prelude "a" block 3..58
+  declaration 4..27 name 4..7 "--x" prelude "{a; b} c [;] f(;)"
+  declaration 28..33 name 28..31 "--y"
+  declaration 34..50 name 34..37 "--z" flag 39..49 "!important"
+  declaration 51..57 name 51..54 "--w" prelude "x"
+-- errors --

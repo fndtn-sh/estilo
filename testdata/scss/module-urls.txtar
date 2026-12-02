@@ -1,0 +1,49 @@
+@use, @forward and @import parse their URL with Uri.parse (_urlString, stylesheet.dart:5037-5045,
+parseImportUrl 1308-1318), which rejects a scheme that is empty, does not start with a letter or
+holds another character than a letter, digit, +, - or ., a port that is not an integer, an unclosed
+or invalid IP literal host and a data: URL whose MIME type or parameters hold [, ] or #, but keeps
+an invalid percent escape. An @import of an absolute Windows path skips Uri.parse; for a UNC path,
+windows.toUri passes the server to the Uri constructor, which validates it as a host. Dart Sass
+accepts the first four @use rules and the first two @import rules, and rejects each other line.
+-- input --
+@use "http://h:80/a" as a;
+@use "http://[::1]/b" as b;
+@use "data:text/plain,c" as c;
+@use "d%zz" as d;
+@use "http://h:x/i" as i;
+@use "http://[::1" as j;
+@use "l m:n" as l;
+@use ":o" as o;
+@use "1p:q" as p;
+@use "data:a/b[,r" as r;
+@forward "http://[::1";
+@import "C:\\e\\[x";
+@import "\\\\f\\g";
+@import "kl://[x";
+@import "\\\\[s\\t";
+-- tree --
+at-rule 0..26 name 0..4 "@use" prelude "\"http://h:80/a\" as a"
+at-rule 27..54 name 27..31 "@use" prelude "\"http://[::1]/b\" as b"
+at-rule 55..85 name 55..59 "@use" prelude "\"data:text/plain,c\" as c"
+at-rule 86..103 name 86..90 "@use" prelude "\"d%zz\" as d"
+at-rule 104..129 name 104..108 "@use" prelude "\"http://h:x/i\" as i"
+at-rule 130..154 name 130..134 "@use" prelude "\"http://[::1\" as j"
+at-rule 155..173 name 155..159 "@use" prelude "\"l m:n\" as l"
+at-rule 174..189 name 174..178 "@use" prelude "\":o\" as o"
+at-rule 190..207 name 190..194 "@use" prelude "\"1p:q\" as p"
+at-rule 208..232 name 208..212 "@use" prelude "\"data:a/b[,r\" as r"
+at-rule 233..256 name 233..241 "@forward" prelude "\"http://[::1\""
+at-rule 257..277 name 257..264 "@import" prelude "\"C:\\\\e\\\\[x\""
+at-rule 278..297 name 278..285 "@import" prelude "\"\\\\\\\\f\\\\g\""
+at-rule 298..316 name 298..305 "@import" prelude "\"kl://[x\""
+at-rule 317..337 name 317..324 "@import" prelude "\"\\\\\\\\[s\\\\t\""
+-- errors --
+invalid-prelude 109..123 "\"http://h:x/i\""
+invalid-prelude 135..148 "\"http://[::1\""
+invalid-prelude 160..167 "\"l m:n\""
+invalid-prelude 179..183 "\":o\""
+invalid-prelude 195..201 "\"1p:q\""
+invalid-prelude 213..226 "\"data:a/b[,r\""
+invalid-prelude 242..255 "\"http://[::1\""
+invalid-prelude 306..315 "\"kl://[x\""
+invalid-prelude 325..336 "\"\\\\\\\\[s\\\\t\""

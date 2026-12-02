@@ -1,0 +1,40 @@
+A nested-property block holds declarations, variables and only @content, @debug, @each, @else,
+@error, @for, @if, @include, @warn and @while (stylesheet.dart:643-711, 792-807); a custom
+property is not nested there (667-672). The block of @include is a content block of statements
+(1466-1477). Dart Sass compiles the first rule and rejects each later one.
+-- input --
+a { b: { c: d; $e: f; @if g { h: i } @else { j: k } @include l { m { n: o } } } }
+p { q: { @media r { s: t } } }
+u { v: { @extend w; } }
+x { y: { --z: a; } }
+b { c: { @d; } }
+-- tree --
+rule 0..81 prelude "a" block 3..80
+  declaration 4..79 name 4..5 "b" block 8..78
+    declaration 9..14 name 9..10 "c" prelude "d"
+    declaration 15..21 name 15..17 "$e" prelude "f"
+    at-rule 22..36 name 22..25 "@if" prelude "g" block 29..35
+      declaration 30..34 name 30..31 "h" prelude "i"
+    at-rule 37..51 name 37..42 "@else" block 44..50
+      declaration 45..49 name 45..46 "j" prelude "k"
+    at-rule 52..77 name 52..60 "@include" prelude "l" block 64..76
+      rule 65..75 prelude "m" block 68..74
+        declaration 69..73 name 69..70 "n" prelude "o"
+rule 82..112 prelude "p" block 85..111
+  declaration 86..110 name 86..87 "q" block 90..109
+    at-rule 91..108 name 91..97 "@media" prelude "r" block 101..107
+      declaration 102..106 name 102..103 "s" prelude "t"
+rule 113..136 prelude "u" block 116..135
+  declaration 117..134 name 117..118 "v" block 121..133
+    at-rule 122..132 name 122..129 "@extend" prelude "w"
+rule 137..157 prelude "x" block 140..156
+  declaration 141..155 name 141..142 "y" block 145..154
+    declaration 146..153 name 146..149 "--z" prelude "a"
+rule 158..174 prelude "b" block 161..173
+  declaration 162..172 name 162..163 "c" block 166..171
+    at-rule 167..170 name 167..169 "@d"
+-- errors --
+misplaced-at-rule 91..108 "@media r { s: t }"
+misplaced-at-rule 122..132 "@extend w;"
+misplaced-declaration 146..153 "--z: a;"
+misplaced-at-rule 167..170 "@d;"

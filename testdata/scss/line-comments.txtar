@@ -1,0 +1,23 @@
+// runs through the end of its line, its newline excluded, and becomes a comment node
+where /* */ does: at statement level (Dart Sass 1.108.2 scss.dart:79-83, 114-118), in selectors
+(stylesheet.dart:3700-3701) and in values (parser.dart:94-98), so the { after "// c" opens
+nothing and the ; on its own line ends e. It is no comment in a string (stylesheet.dart:2928-3013)
+or in an unquoted url(…) (stylesheet.dart:3601-3607). Dart Sass compiles this to "a, b { e: x;
+f: url(http://x.com//y); g: \"h//i\"; }".
+-- input --
+// top
+a, // c {
+b { // d
+  e: x//y
+  ;
+  f: url(http://x.com//y);
+  g: "h//i";
+}
+-- tree --
+comment 0..6
+rule 7..81 prelude "a, // c {\nb" block 20..80
+  comment 21..25
+  declaration 28..39 name 28..29 "e" prelude "x"
+  declaration 42..66 name 42..43 "f" prelude "url(http://x.com//y)"
+  declaration 69..79 name 69..70 "g" prelude "\"h//i\""
+-- errors --

@@ -1,0 +1,25 @@
+@each takes one or more variables separated by commas, then in and an expression
+(stylesheet.dart:949-971); @for takes a variable, from, an expression ending before to or
+through, and a second expression (1072-1114). Both keywords match case-insensitively. Dart
+Sass compiles the first three rules and rejects each later one.
+-- input --
+@each $a, $b in (c: 1, d: 2) {}
+@for $e from 1 TO 3 {}
+@for $f from 1 + 1 through 3 {}
+@each g in h {}
+@each $i of j {}
+@for $k from 1 until 3 {}
+@for $l from to 3 {}
+-- tree --
+at-rule 0..31 name 0..5 "@each" prelude "$a, $b in (c: 1, d: 2)" block 30..30
+at-rule 32..54 name 32..36 "@for" prelude "$e from 1 TO 3" block 53..53
+at-rule 55..86 name 55..59 "@for" prelude "$f from 1 + 1 through 3" block 85..85
+at-rule 87..102 name 87..92 "@each" prelude "g in h" block 101..101
+at-rule 103..119 name 103..108 "@each" prelude "$i of j" block 118..118
+at-rule 120..145 name 120..124 "@for" prelude "$k from 1 until 3" block 144..144
+at-rule 146..166 name 146..150 "@for" prelude "$l from to 3" block 165..165
+-- errors --
+invalid-prelude 93..94 "g"
+invalid-prelude 112..114 "of"
+invalid-prelude 141..142 "3"
+invalid-expression 159..161 "to"

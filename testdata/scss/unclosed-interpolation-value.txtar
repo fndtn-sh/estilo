@@ -1,0 +1,10 @@
+A #{ that the source ends inside is an unclosed interpolation: Dart Sass 1.108.2 expects the }
+of singleInterpolation (stylesheet.dart:4116-4129) and reports expected "}".
+-- input --
+a { b: #{c
+-- tree --
+rule 0..10 prelude "a" block 3..10
+  declaration 4..10 name 4..5 "b" prelude "#{c"
+-- errors --
+unclosed-block 2..3 "{"
+unclosed-interpolation 7..9 "#{"

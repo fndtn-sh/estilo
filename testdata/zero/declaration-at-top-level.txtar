@@ -1,0 +1,12 @@
+Without Dialect.TopLevelDeclarations the top level holds only rules, and a semicolon does not
+end a qualified rule (CSS Syntax 3, consume a qualified rule), so color: red; a { } is one rule
+whose prelude is color: red; a. The tree keeps that rule, as the ED does, but no rule prelude can
+hold a ;, so a browser drops it: invalid-rule covers the prelude through its last ;. Text that no
+{ follows is dropped at the end of the source and reported.
+-- input --
+color: red; a { } margin: 0;
+-- tree --
+rule 0..17 prelude "color: red; a" block 15..16
+-- errors --
+invalid-rule 0..11 "color: red;"
+invalid-rule 18..28 "margin: 0;"

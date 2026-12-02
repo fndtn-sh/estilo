@@ -1,0 +1,11 @@
+A qualified rule holds its declarations (CSS Syntax 3, consume a qualified rule and consume a
+block's contents). A declaration runs through its ; or, the last one, to its last token; its value
+is trimmed of whitespace, and a trailing !important is a flag, not part of the value (consume a
+declaration). The block is the text inside the braces.
+-- input --
+a { color: red; margin: 0 !important }
+-- tree --
+rule 0..38 prelude "a" block 3..37
+  declaration 4..15 name 4..9 "color" prelude "red"
+  declaration 16..36 name 16..22 "margin" prelude "0" flag 26..36 "!important"
+-- errors --

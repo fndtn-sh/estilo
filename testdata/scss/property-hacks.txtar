@@ -1,0 +1,26 @@
+A leading *, ., # or :, and whitespace after it, start a property hack: the declaration's name
+spans them (Dart Sass 1.108.2 stylesheet.dart:426-438, 4980-4984). .h:hover { … } and :k { … }
+stay rules. Dart Sass compiles this to "a { *zoom: 1; * display: inline; .b: c; #d: e; :f: g }
+a .h:hover { i: j } a :k { l: m }".
+-- input --
+a {
+  *zoom: 1;
+  * display: inline;
+  .b: c;
+  #d: e;
+  :f: g;
+  .h:hover { i: j }
+  :k { l: m }
+}
+-- tree --
+rule 0..99 prelude "a" block 3..98
+  declaration 6..15 name 6..11 "*zoom" prelude "1"
+  declaration 18..36 name 18..27 "* display" prelude "inline"
+  declaration 39..45 name 39..41 ".b" prelude "c"
+  declaration 48..54 name 48..50 "#d" prelude "e"
+  declaration 57..63 name 57..59 ":f" prelude "g"
+  rule 66..83 prelude ".h:hover" block 76..82
+    declaration 77..81 name 77..78 "i" prelude "j"
+  rule 86..97 prelude ":k" block 90..96
+    declaration 91..95 name 91..92 "l" prelude "m"
+-- errors --

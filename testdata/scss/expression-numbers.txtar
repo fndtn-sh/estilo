@@ -1,0 +1,48 @@
+Numbers, hex colors and unicode ranges follow Dart Sass's own scanning: a . needs a digit after
+it (stylesheet.dart:2806-2818, and 2376-2380 for a lone .), a signed number takes no trailing .
+(2764-2769), an exponent needs a digit after its sign (2821-2835), a hex color has 3, 4, 6 or 8
+hex digits (2630-2688) and a unicode range at most six hex digits or ? on each side, with
+nothing of an identifier after it (2838-2887). Dart Sass compiles the first rule and rejects
+each declaration after it.
+-- input --
+a { b: 1.5 .5 1e3 1E-3 1e #abc #abcd #aabbcc #aabbccdd #123g U+0-7F u+4??; }
+c { d: 1.; }
+e { f: -1.; }
+g { h: 1e-x; }
+i { j: 1e+; }
+k { l: #12; }
+m { n: #12345; }
+o { p: U+1234567; }
+q { r: U+abc-; }
+s { t: u+123-abc-def; }
+-- tree --
+rule 0..76 prelude "a" block 3..75
+  declaration 4..74 name 4..5 "b" prelude "1.5 .5 1e3 1E-3 1e #abc #abcd #aabbcc #aabbccdd #123g U+0-7F u+4??"
+rule 77..89 prelude "c" block 80..88
+  declaration 81..87 name 81..82 "d" prelude "1."
+rule 90..103 prelude "e" block 93..102
+  declaration 94..101 name 94..95 "f" prelude "-1."
+rule 104..118 prelude "g" block 107..117
+  declaration 108..116 name 108..109 "h" prelude "1e-x"
+rule 119..132 prelude "i" block 122..131
+  declaration 123..130 name 123..124 "j" prelude "1e+"
+rule 133..146 prelude "k" block 136..145
+  declaration 137..144 name 137..138 "l" prelude "#12"
+rule 147..163 prelude "m" block 150..162
+  declaration 151..161 name 151..152 "n" prelude "#12345"
+rule 164..183 prelude "o" block 167..182
+  declaration 168..181 name 168..169 "p" prelude "U+1234567"
+rule 184..200 prelude "q" block 187..199
+  declaration 188..198 name 188..189 "r" prelude "U+abc-"
+rule 201..224 prelude "s" block 204..223
+  declaration 205..222 name 205..206 "t" prelude "u+123-abc-def"
+-- errors --
+invalid-expression 85..86 "."
+invalid-expression 99..100 "."
+invalid-expression 111..115 "1e-x"
+invalid-expression 126..128 "1e"
+invalid-expression 140..143 "#12"
+invalid-expression 154..160 "#12345"
+invalid-expression 171..172 "U"
+invalid-expression 191..192 "U"
+invalid-expression 208..209 "u"

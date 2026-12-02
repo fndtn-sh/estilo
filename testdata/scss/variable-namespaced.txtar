@@ -1,0 +1,20 @@
+ns.$x: v is a variable declaration wherever a declaration may stand, the top level and a
+nested-property block included (Dart Sass 1.108.2 stylesheet.dart:548-562, 269-274; sass-spec
+directives/use/member/namespaced/default/variable_assignment/top_level and in_declaration).
+Its name spans the namespace and the variable. Dart Sass parses this and fails only at
+evaluation, with Cannot modify built-in variable.
+-- input --
+@use "sass:math";
+math.$pi: 1;
+a {
+  b: {
+    math.$pi: 2;
+  }
+}
+-- tree --
+at-rule 0..17 name 0..4 "@use" prelude "\"sass:math\""
+declaration 18..30 name 18..26 "math.$pi" prelude "1"
+rule 31..64 prelude "a" block 34..63
+  declaration 37..62 name 37..38 "b" block 41..61
+    declaration 46..58 name 46..54 "math.$pi" prelude "2"
+-- errors --

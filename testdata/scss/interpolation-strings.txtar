@@ -1,0 +1,22 @@
+A string or an unquoted url(…) covers the interpolations inside it, with the quotes, braces,
+nested interpolations, newlines and comments of their expressions (Dart Sass 1.108.2
+stylesheet.dart:2957-2959 and 3598-3600, singleInterpolation at 4116-4129). Dart Sass compiles
+this to "b: \"cde\"; f: \"}\"; g: \"1\"; h: url(i/j.png); k: \"lmo\"".
+-- input --
+a {
+  b: "c#{d}e";
+  f: "#{"}"}";
+  g: "#{"#{1}"}";
+  h: url(#{i}/j.png);
+  k: "l#{
+    m // n
+  }o";
+}
+-- tree --
+rule 0..103 prelude "a" block 3..102
+  declaration 6..18 name 6..7 "b" prelude "\"c#{d}e\""
+  declaration 21..33 name 21..22 "f" prelude "\"#{\"}\"}\""
+  declaration 36..51 name 36..37 "g" prelude "\"#{\"#{1}\"}\""
+  declaration 54..73 name 54..55 "h" prelude "url(#{i}/j.png)"
+  declaration 76..101 name 76..77 "k" prelude "\"l#{\n    m // n\n  }o\""
+-- errors --

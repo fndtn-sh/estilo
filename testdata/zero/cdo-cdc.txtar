@@ -1,0 +1,9 @@
+CDO and CDC tokens between top-level rules are ignored (CSS Syntax 3, consume a stylesheet's
+contents). Inside a prelude or a block they are ordinary tokens: a nested rule may start with one.
+-- input --
+<!-- a { } --> b<!---->{ <!-- c { } }
+-- tree --
+rule 5..10 prelude "a" block 8..9
+rule 15..37 prelude "b<!---->" block 24..36
+  rule 25..35 prelude "<!-- c" block 33..34
+-- errors --

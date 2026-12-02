@@ -1,0 +1,32 @@
+Tailwind throws on a nested @utility (tailwindcss v4.3.5 packages/tailwindcss/src/index.ts:226,
+"`@utility` cannot be nested."), inside a style rule or a CSS at-rule alike, and on one whose
+body holds nothing (index.ts:229, node.nodes.length === 0, "is empty"): without a block, with {}
+and with a block of comments alone, as Tailwind's parser drops comments.
+-- input --
+@utility tab-4 { tab-size: 4; &:hover { tab-size: 8 } }
+@utility empty;
+@utility empty-block {}
+@utility comment-only { /* x */ }
+.a { @utility b { color: red } }
+@media print { @utility c { color: red } }
+-- tree --
+at-rule 0..55 name 0..8 "@utility" prelude "tab-4" block 16..54
+  declaration 17..29 name 17..25 "tab-size" prelude "4"
+  rule 30..53 prelude "&:hover" block 39..52
+    declaration 40..51 name 40..48 "tab-size" prelude "8"
+at-rule 56..71 name 56..64 "@utility" prelude "empty"
+at-rule 72..95 name 72..80 "@utility" prelude "empty-block" block 94..94
+at-rule 96..129 name 96..104 "@utility" prelude "comment-only" block 119..128
+  comment 120..127
+rule 130..162 prelude ".a" block 134..161
+  at-rule 135..160 name 135..143 "@utility" prelude "b" block 147..159
+    declaration 148..158 name 148..153 "color" prelude "red"
+at-rule 163..205 name 163..169 "@media" prelude "print" block 177..204
+  at-rule 178..203 name 178..186 "@utility" prelude "c" block 190..202
+    declaration 191..201 name 191..196 "color" prelude "red"
+-- errors --
+missing-block 56..71 "@utility empty;"
+missing-block 72..95 "@utility empty-block {}"
+missing-block 96..129 "@utility comment-only { /* x */ }"
+misplaced-at-rule 135..160 "@utility b { color: red }"
+misplaced-at-rule 178..203 "@utility c { color: red }"

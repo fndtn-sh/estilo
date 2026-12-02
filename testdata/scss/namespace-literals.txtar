@@ -1,0 +1,34 @@
+Without a ( after it, identifierLike returns the plain identifiers true, false and null and every
+color name, compared lower-cased, as values before it looks for a namespace dot
+(stylesheet.dart:3067-3091, 3098-3106), so the dot that follows starts a number and fails with
+Expected digit. Dart Sass accepts the first line, whose True is a namespace, and rejects each later
+one.
+-- input --
+a { b: foo.$x True.$x; }
+c { d: red.$x; }
+e { f: tan.g(1); }
+$h: blue.$i;
+j { k: true.$x; }
+l { m: null.$x; }
+n { o: Red.$x; }
+-- tree --
+rule 0..24 prelude "a" block 3..23
+  declaration 4..22 name 4..5 "b" prelude "foo.$x True.$x"
+rule 25..41 prelude "c" block 28..40
+  declaration 29..39 name 29..30 "d" prelude "red.$x"
+rule 42..60 prelude "e" block 45..59
+  declaration 46..58 name 46..47 "f" prelude "tan.g(1)"
+declaration 61..73 name 61..63 "$h" prelude "blue.$i"
+rule 74..91 prelude "j" block 77..90
+  declaration 78..89 name 78..79 "k" prelude "true.$x"
+rule 92..109 prelude "l" block 95..108
+  declaration 96..107 name 96..97 "m" prelude "null.$x"
+rule 110..126 prelude "n" block 113..125
+  declaration 114..124 name 114..115 "o" prelude "Red.$x"
+-- errors --
+invalid-expression 35..36 "."
+invalid-expression 52..53 "."
+invalid-expression 69..70 "."
+invalid-expression 85..86 "."
+invalid-expression 103..104 "."
+invalid-expression 120..121 "."

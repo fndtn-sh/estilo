@@ -1,0 +1,37 @@
+The margin rules stand only directly in @page (css-page-3, page syntax: @page { <declaration-rule-list> }
+and the margin at-rules it defines), and the feature value blocks only directly in
+@font-feature-values (css-fonts-4, the @font-feature-values rule: its <declaration-rule-list>
+holds the at-rules named by <font-feature-value-type>). Their names match as any at-rule name does,
+ASCII case-insensitively. At the top level, inside another at-rule or inside @media in @page,
+each is reported.
+-- input --
+@PAGE :first { @Top-Left { content: "x" } }
+@font-feature-values x { @SWASH { fancy: 1 } }
+@top-left { content: "x" }
+@swash { fancy: 1 }
+@page { @media print { @bottom-center { content: "x" } } }
+@font-face { @styleset { alt: 2 } }
+-- tree --
+at-rule 0..43 name 0..5 "@PAGE" prelude ":first" block 14..42
+  at-rule 15..41 name 15..24 "@Top-Left" block 26..40
+    declaration 27..39 name 27..34 "content" prelude "\"x\""
+at-rule 44..90 name 44..64 "@font-feature-values" prelude "x" block 68..89
+  at-rule 69..88 name 69..75 "@SWASH" block 77..87
+    declaration 78..86 name 78..83 "fancy" prelude "1"
+at-rule 91..117 name 91..100 "@top-left" block 102..116
+  declaration 103..115 name 103..110 "content" prelude "\"x\""
+at-rule 118..137 name 118..124 "@swash" block 126..136
+  declaration 127..135 name 127..132 "fancy" prelude "1"
+at-rule 138..196 name 138..143 "@page" block 145..195
+  at-rule 146..194 name 146..152 "@media" prelude "print" block 160..193
+    at-rule 161..192 name 161..175 "@bottom-center" block 177..191
+      declaration 178..190 name 178..185 "content" prelude "\"x\""
+at-rule 197..232 name 197..207 "@font-face" block 209..231
+  at-rule 210..230 name 210..219 "@styleset" block 221..229
+    declaration 222..228 name 222..225 "alt" prelude "2"
+-- errors --
+misplaced-at-rule 91..117 "@top-left { content: \"x\" }"
+misplaced-at-rule 118..137 "@swash { fancy: 1 }"
+misplaced-at-rule 146..194 "@media print { @bottom-center { content: \"x\" } }"
+misplaced-at-rule 161..192 "@bottom-center { content: \"x\" }"
+misplaced-at-rule 210..230 "@styleset { alt: 2 }"

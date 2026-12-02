@@ -1,0 +1,10 @@
+A ; alone is skipped at the top level as in a block (Dart Sass 1.108.2 scss.dart:93-95,
+126-128). Dart Sass compiles this to "a { b: 1; }".
+-- input --
+$a: 1;;
+;a { b: $a };
+-- tree --
+declaration 0..6 name 0..2 "$a" prelude "1"
+rule 9..20 prelude "a" block 12..19
+  declaration 13..18 name 13..14 "b" prelude "$a"
+-- errors --

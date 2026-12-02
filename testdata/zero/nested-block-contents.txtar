@@ -1,0 +1,14 @@
+A block holds declarations and nested rules together, in source order (CSS Syntax 3, consume a
+block's contents). A nested rule needs no ; after it, and the declaration after it is read as a
+declaration again.
+-- input --
+a { color: red; b { c: d } e: f; & > g { } h: i }
+-- tree --
+rule 0..49 prelude "a" block 3..48
+  declaration 4..15 name 4..9 "color" prelude "red"
+  rule 16..26 prelude "b" block 19..25
+    declaration 20..24 name 20..21 "c" prelude "d"
+  declaration 27..32 name 27..28 "e" prelude "f"
+  rule 33..42 prelude "& > g" block 40..41
+  declaration 43..47 name 43..44 "h" prelude "i"
+-- errors --

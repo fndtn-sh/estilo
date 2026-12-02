@@ -1,0 +1,16 @@
+An at-rule ends at a ;, at a {} block, at the } of the block around it or at the end of the
+source (CSS Syntax 3, consume an at-rule). Its prelude may be empty and is trimmed; one that no
+; ends stops at its last token that is not whitespace or a comment. At the top level a } does
+not end an at-rule: it joins the prelude, and estilo reports it as unmatched.
+-- input --
+@a; @b c { d { } } e { @f g } @h } i; @j k
+-- tree --
+at-rule 0..3 name 0..2 "@a"
+at-rule 4..18 name 4..6 "@b" prelude "c" block 10..17
+  rule 11..16 prelude "d" block 14..15
+rule 19..29 prelude "e" block 22..28
+  at-rule 23..27 name 23..25 "@f" prelude "g"
+at-rule 30..37 name 30..32 "@h" prelude "} i"
+at-rule 38..42 name 38..40 "@j" prelude "k"
+-- errors --
+unmatched-bracket 33..34 "}"

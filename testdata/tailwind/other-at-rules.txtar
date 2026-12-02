@@ -1,0 +1,22 @@
+Tailwind sets no place or block for @variant, @slot and @tailwind (tailwindcss v4.3.5
+packages/tailwindcss/src/variants.ts:1297 substituteAtVariant, variants.ts:1285 substituteAtSlot,
+index.ts:177), so nested they are generic, and @apply of utilities or of custom-property names
+without a body stands wherever a declaration may (the apply golden); the CSS at-rules keep their
+rules, such as the block @media requires (css-conditional-3, @media).
+-- input --
+@tailwind utilities;
+.btn { @apply px-4 py-2; @variant hover { color: red } }
+@variant dark { .a { color: white } }
+@media print;
+-- tree --
+at-rule 0..20 name 0..9 "@tailwind" prelude "utilities"
+rule 21..77 prelude ".btn" block 27..76
+  at-rule 28..45 name 28..34 "@apply" prelude "px-4 py-2"
+  at-rule 46..75 name 46..54 "@variant" prelude "hover" block 62..74
+    declaration 63..73 name 63..68 "color" prelude "red"
+at-rule 78..115 name 78..86 "@variant" prelude "dark" block 93..114
+  rule 94..113 prelude ".a" block 98..112
+    declaration 99..111 name 99..104 "color" prelude "white"
+at-rule 116..129 name 116..122 "@media" prelude "print"
+-- errors --
+missing-block 116..129 "@media print;"

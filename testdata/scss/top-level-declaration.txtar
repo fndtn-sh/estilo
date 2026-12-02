@@ -1,0 +1,11 @@
+At the top level, Dart Sass 1.108.2 reads everything but a variable declaration as a style
+rule (stylesheet.dart:262-264, 359-378), so color: red; is an invalid rule: it reports
+expected "{" at the ;. A ; ends a top-level statement, so the rule after it survives.
+-- input --
+color: red;
+a { b: c }
+-- tree --
+rule 12..22 prelude "a" block 15..21
+  declaration 16..20 name 16..17 "b" prelude "c"
+-- errors --
+invalid-rule 0..10 "color: red"

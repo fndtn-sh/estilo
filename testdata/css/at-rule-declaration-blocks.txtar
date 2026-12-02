@@ -1,0 +1,66 @@
+The descriptor rules take a <declaration-list> or <declaration-rule-list>, where a qualified rule
+is invalid (CSS Syntax 3, defining block contents): @font-face and @font-palette-values
+(css-fonts-4), @font-feature-values and its feature value blocks (css-fonts-4,
+@font-feature-values), @property (css-properties-values-api-1), @counter-style
+(css-counter-styles-3), @view-transition (css-view-transitions-2), @position-try
+(css-anchor-position-1), @color-profile (css-color-5), and @page with its margin rules
+(css-page-3, page syntax). Declarations and the nested at-rules they define are valid.
+-- input --
+@font-face { font-family: x; src: url(x.woff2); }
+@font-palette-values --x { font-family: x; base-palette: 1; }
+@font-feature-values x { font-display: swap; @swash { fancy: 1; } @styleset { alt: 2 3; } }
+@property --x { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@counter-style x { system: cyclic; symbols: "*"; }
+@view-transition { navigation: auto; }
+@position-try --x { top: anchor(bottom); }
+@color-profile --x { src: url(x.icc); }
+@page :first { margin: 1in; @top-left { content: "x"; } }
+@font-face { font-family: y; a { color: red } }
+@page { @bottom-center { b { color: red } } }
+@font-feature-values y { @swash { c { color: red } } }
+-- tree --
+at-rule 0..49 name 0..10 "@font-face" block 12..48
+  declaration 13..28 name 13..24 "font-family" prelude "x"
+  declaration 29..47 name 29..32 "src" prelude "url(x.woff2)"
+at-rule 50..111 name 50..70 "@font-palette-values" prelude "--x" block 76..110
+  declaration 77..92 name 77..88 "font-family" prelude "x"
+  declaration 93..109 name 93..105 "base-palette" prelude "1"
+at-rule 112..203 name 112..132 "@font-feature-values" prelude "x" block 136..202
+  declaration 137..156 name 137..149 "font-display" prelude "swap"
+  at-rule 157..177 name 157..163 "@swash" block 165..176
+    declaration 166..175 name 166..171 "fancy" prelude "1"
+  at-rule 178..201 name 178..187 "@styleset" block 189..200
+    declaration 190..199 name 190..193 "alt" prelude "2 3"
+at-rule 204..278 name 204..213 "@property" prelude "--x" block 219..277
+  declaration 220..239 name 220..226 "syntax" prelude "\"<length>\""
+  declaration 240..256 name 240..248 "inherits" prelude "false"
+  declaration 257..276 name 257..270 "initial-value" prelude "0px"
+at-rule 279..329 name 279..293 "@counter-style" prelude "x" block 297..328
+  declaration 298..313 name 298..304 "system" prelude "cyclic"
+  declaration 314..327 name 314..321 "symbols" prelude "\"*\""
+at-rule 330..368 name 330..346 "@view-transition" block 348..367
+  declaration 349..366 name 349..359 "navigation" prelude "auto"
+at-rule 369..411 name 369..382 "@position-try" prelude "--x" block 388..410
+  declaration 389..409 name 389..392 "top" prelude "anchor(bottom)"
+at-rule 412..451 name 412..426 "@color-profile" prelude "--x" block 432..450
+  declaration 433..449 name 433..436 "src" prelude "url(x.icc)"
+at-rule 452..509 name 452..457 "@page" prelude ":first" block 466..508
+  declaration 467..479 name 467..473 "margin" prelude "1in"
+  at-rule 480..507 name 480..489 "@top-left" block 491..506
+    declaration 492..505 name 492..499 "content" prelude "\"x\""
+at-rule 510..557 name 510..520 "@font-face" block 522..556
+  declaration 523..538 name 523..534 "font-family" prelude "y"
+  rule 539..555 prelude "a" block 542..554
+    declaration 543..553 name 543..548 "color" prelude "red"
+at-rule 558..603 name 558..563 "@page" block 565..602
+  at-rule 566..601 name 566..580 "@bottom-center" block 582..600
+    rule 583..599 prelude "b" block 586..598
+      declaration 587..597 name 587..592 "color" prelude "red"
+at-rule 604..658 name 604..624 "@font-feature-values" prelude "y" block 628..657
+  at-rule 629..656 name 629..635 "@swash" block 637..655
+    rule 638..654 prelude "c" block 641..653
+      declaration 642..652 name 642..647 "color" prelude "red"
+-- errors --
+misplaced-rule 539..555 "a { color: red }"
+misplaced-rule 583..599 "b { color: red }"
+misplaced-rule 638..654 "c { color: red }"

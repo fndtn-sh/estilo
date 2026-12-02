@@ -1,0 +1,10 @@
+A statement that starts with a variable is a variable declaration (Dart Sass 1.108.2
+scss.dart:111-112), never a rule, so $b 1; is an invalid declaration: Dart Sass reports
+expected ":". The rest of the block survives.
+-- input --
+a { $b 1; c: d }
+-- tree --
+rule 0..16 prelude "a" block 3..15
+  declaration 10..14 name 10..11 "c" prelude "d"
+-- errors --
+invalid-declaration 4..8 "$b 1"

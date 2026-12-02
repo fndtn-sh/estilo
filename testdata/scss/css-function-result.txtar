@@ -1,0 +1,11 @@
+Inside a plain CSS @function --name, Dart Sass 1.108.2 reads the value of result raw, as a
+custom property's (stylesheet.dart:466-479, 1823-1826), so {} and the characters after it are
+its value (sass-spec css/function/lowercase/result/characters).
+-- input --
+@function --a() {
+  result: {}#&%^*;
+}
+-- tree --
+at-rule 0..38 name 0..9 "@function" prelude "--a()" block 17..37
+  declaration 20..36 name 20..26 "result" prelude "{}#&%^*"
+-- errors --

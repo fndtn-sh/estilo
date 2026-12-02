@@ -1,0 +1,16 @@
+A selector holds interpolation anywhere (Dart Sass 1.108.2 stylesheet.dart:3710-3713): each #{
+is an interpolation token whose expression runs through its }. Dart Sass compiles this to
+".a-b { c: d } .e > f { g: h } i-j { k: l }".
+-- input --
+.a-#{b} { c: d }
+#{".e"} > f { g: h }
+i { &-#{j} { k: l } }
+-- tree --
+rule 0..16 prelude ".a-#{b}" block 9..15
+  declaration 10..14 name 10..11 "c" prelude "d"
+rule 17..37 prelude "#{\".e\"} > f" block 30..36
+  declaration 31..35 name 31..32 "g" prelude "h"
+rule 38..59 prelude "i" block 41..58
+  rule 42..57 prelude "&-#{j}" block 50..56
+    declaration 51..55 name 51..52 "k" prelude "l"
+-- errors --

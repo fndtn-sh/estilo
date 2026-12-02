@@ -1,0 +1,22 @@
+A block that the source ends inside is closed there (CSS Syntax 3, consume a block) at its last
+token that is not whitespace, and a declaration it holds ends at its last token that is not
+whitespace or a comment. estilo reports each {, ( and [ left open, which the ED accepts silently:
+Dart Sass rejects all three (sass 1.108.2, "expected end of rule." and "expected \"]\"."). Tailwind
+4.3.5 rejects what is left open inside a block ("Missing closing }"), but drops it silently at the
+top level (".a( { b: c }" and "b: rgb(1" compile), and pairs [ only inside a custom-property value,
+so ".a { b: [c; }" compiles and ".a { --x: [a; }" does not. Reporting each in every dialect is
+deliberately stricter than Tailwind, so that no error means the ED, Tailwind
+and Sass all accept the sheet. Comments after the last declaration stand in the innermost open
+block, as the ED reads every token up to the end of the input into it.
+-- input --
+a { b { c: rgb(1, [2 /* x */
+-- tree --
+rule 0..28 prelude "a" block 3..28
+  rule 4..28 prelude "b" block 7..28
+    declaration 8..20 name 8..9 "c" prelude "rgb(1, [2"
+    comment 21..28
+-- errors --
+unclosed-block 2..3 "{"
+unclosed-block 6..7 "{"
+unclosed-block 11..15 "rgb("
+unclosed-block 18..19 "["

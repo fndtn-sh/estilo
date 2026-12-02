@@ -1,0 +1,19 @@
+Tailwind replaces an @import or @reference with the stylesheet it loads and drops whatever block
+the at-rule had unread (tailwindcss v4.3.5 packages/tailwindcss/src/at-import.ts:72,
+WalkAction.ReplaceSkip(contextNode)), so a block is allowed: "@import \"a\" { color: red }" and
+"@reference \"a\" { color: red }" compile. What the block holds is still checked as the block of
+any at-rule nested in the sheet, so @source in it is reported, deliberately stricter than
+Tailwind, which compiles "@import \"a\" { @source \"b\"; }": no reader of the sheet uses it.
+-- input --
+@import "a.css" { color: red }
+@reference "b.css" { color: red }
+@import "c.css" { @source "d"; }
+-- tree --
+at-rule 0..30 name 0..7 "@import" prelude "\"a.css\"" block 17..29
+  declaration 18..28 name 18..23 "color" prelude "red"
+at-rule 31..64 name 31..41 "@reference" prelude "\"b.css\"" block 51..63
+  declaration 52..62 name 52..57 "color" prelude "red"
+at-rule 65..97 name 65..72 "@import" prelude "\"c.css\"" block 82..96
+  at-rule 83..95 name 83..90 "@source" prelude "\"d\""
+-- errors --
+misplaced-at-rule 83..95 "@source \"d\";"

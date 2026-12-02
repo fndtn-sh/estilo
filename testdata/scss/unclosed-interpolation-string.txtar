@@ -1,0 +1,10 @@
+A string whose interpolation the source ends inside reports the interpolation, not the string:
+Dart Sass 1.108.2 reports expected "}" at the end (singleInterpolation, stylesheet.dart:4121).
+-- input --
+a { b: "c#{d
+-- tree --
+rule 0..13 prelude "a" block 3..13
+  declaration 4..13 name 4..5 "b" prelude "\"c#{d\n"
+-- errors --
+unclosed-block 2..3 "{"
+unclosed-interpolation 9..11 "#{"

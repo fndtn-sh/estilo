@@ -1,0 +1,19 @@
+Tailwind inlines every @import and @reference of a local path string wherever it stands, nested
+included, before it reads the rest (tailwindcss v4.3.5 packages/tailwindcss/src/at-import.ts:27, the walk
+over every node), so neither one after a rule nor one inside a rule is reported. Tailwind keeps an @import of url(),
+http(s) or data: where it stands without rejecting it (at-import.ts:39-40 and parseImportParams),
+even after a rule, so estilo does not report such a late one either.
+-- input --
+a { color: red }
+@import "tailwindcss";
+@reference "../app.css";
+.card { @import "card.css"; @reference "theme.css"; }
+-- tree --
+rule 0..16 prelude "a" block 3..15
+  declaration 4..14 name 4..9 "color" prelude "red"
+at-rule 17..39 name 17..24 "@import" prelude "\"tailwindcss\""
+at-rule 40..64 name 40..50 "@reference" prelude "\"../app.css\""
+rule 65..118 prelude ".card" block 72..117
+  at-rule 73..92 name 73..80 "@import" prelude "\"card.css\""
+  at-rule 93..116 name 93..103 "@reference" prelude "\"theme.css\""
+-- errors --

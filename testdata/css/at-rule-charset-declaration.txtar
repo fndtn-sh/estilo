@@ -1,0 +1,28 @@
+There is no @charset rule: only the encoding declaration, the first bytes of the sheet spelling
+@charset "…"; with one space, double quotes around ASCII other than ", and the ; right after
+(CSS Syntax 3, determine the fallback encoding: the hex sequence 40 63 68 61 72 73 65 74 20 22
+XX* 22 3B; the @charset rule: any other @charset is an unrecognized rule that is dropped). A
+@charset that spells anything else, first or not, is reported, as are two spaces, single quotes,
+a space before the ;, an uppercase name and a missing ;.
+-- input without newline --
+@charset  "utf-8";
+@charset 'utf-8';
+@charset "utf-8" ;
+@CHARSET "utf-8";
+@charset "utf-8"
+-- tree --
+at-rule 0..18 name 0..8 "@charset" prelude "\"utf-8\""
+at-rule 19..36 name 19..27 "@charset" prelude "'utf-8'"
+at-rule 37..55 name 37..45 "@charset" prelude "\"utf-8\""
+at-rule 56..73 name 56..64 "@CHARSET" prelude "\"utf-8\""
+at-rule 74..90 name 74..82 "@charset" prelude "\"utf-8\""
+-- errors --
+invalid-rule 0..18 "@charset  \"utf-8\";"
+misplaced-at-rule 19..36 "@charset 'utf-8';"
+invalid-rule 19..36 "@charset 'utf-8';"
+misplaced-at-rule 37..55 "@charset \"utf-8\" ;"
+invalid-rule 37..55 "@charset \"utf-8\" ;"
+misplaced-at-rule 56..73 "@CHARSET \"utf-8\";"
+invalid-rule 56..73 "@CHARSET \"utf-8\";"
+misplaced-at-rule 74..90 "@charset \"utf-8\""
+invalid-rule 74..90 "@charset \"utf-8\""

@@ -1,0 +1,399 @@
+{"spec":"callable/arguments/function/error/comma_only","input":"@use 'callable/arguments/function/utils';\na {b: utils.a( , )};\n","message":"expected \")\"."}
+{"spec":"callable/arguments/function/error/positional_after_named","input":"@function a($b, $c) {@return null}\n\n$d: a($b: 1, 2);\n","message":"Positional arguments must come before keyword arguments."}
+{"spec":"callable/arguments/mixin/error/comma_only","input":"@use 'callable/arguments/mixin/utils';\n@include utils.a( , );\n","message":"expected \")\"."}
+{"spec":"callable/arguments/mixin/error/duplicate_named","input":"@mixin a($b) {}\n\n@include a($b: 1, $b: 2);\n","message":"Duplicate argument."}
+{"spec":"callable/arguments/mixin/error/duplicate_named_normalization","input":"@mixin a($b-c) {}\n\n@include a($b-c: 1, $b_c: 2);\n","message":"Duplicate argument."}
+{"spec":"callable/arguments/mixin/error/positional_after_named","input":"@mixin a($b, $c) {}\n\n@include a($b: 1, 2) {}\n","message":"Positional arguments must come before keyword arguments."}
+{"spec":"callable/parameters/function/error/comma_only","input":"@function a( , ) {}\n","message":"expected \")\"."}
+{"spec":"callable/parameters/function/error/splat/before_final","input":"@function a($b..., $c) {@return null}\n","message":"expected \")\"."}
+{"spec":"callable/parameters/mixin/error/comma_only","input":"@mixin a( , ) {}\n","message":"expected \")\"."}
+{"spec":"callable/parameters/mixin/error/splat/before_final","input":"@mixin a($b..., $c) {}\n","message":"expected \")\"."}
+{"spec":"core_functions/color/is_in_gamut/error/invalid_character_end","input":"@use \"sass:color\";\na {b: color.is-in-gamut(rgb(0 255 0), hsl.)}\n","message":"Expected identifier."}
+{"spec":"core_functions/color/is_in_gamut/error/invalid_character_start","input":"@use \"sass:color\";\na {b: color.is-in-gamut(rgb(0 255 0), .hsl)}\n","message":"Expected digit."}
+{"spec":"core_functions/color/mix/error/extra_character_end","input":"a {b: mix(red, blue, $method: hsl longer hue.)}\n","message":"Expected identifier."}
+{"spec":"core_functions/color/mix/error/extra_character_start","input":"a {b: mix(red, blue, $method: ,hsl longer hue)}\n","message":"Expected expression."}
+{"spec":"core_functions/color/mix/error/interpolation_list/separator","input":"a {b: mix(red, blue, $method: hsl, longer hue)}\n","message":"Positional arguments must come before keyword arguments."}
+{"spec":"core_functions/meta/load/error/with/multi_configuration/use_and_load/both_configured","input":"@use \"sass:meta\";\n@use \"other\" with ($a: b);\n$_: @include meta.load-css(\"other\", $with: (a: b));\n","message":"Expected expression."}
+{"spec":"css/comment/error/loud/interpolation/unterminated","input":"/* #{broken */\n","message":"Expected expression."}
+{"spec":"css/comment/error/loud/unterminated/scss","input":"a {\n  b: c /* d\n}\n","message":"expected more input."}
+{"spec":"css/custom_properties/error/brackets/curly","input":".curly {\n  --prop: };\n}\n","message":"unmatched \"}\"."}
+{"spec":"css/custom_properties/error/brackets/curly_in_square","input":".curly-in-square {\n  --prop: [{];\n}\n","message":"expected \"}\"."}
+{"spec":"css/custom_properties/error/brackets/paren","input":".paren {\n  --prop: );\n}\n","message":"expected \";\"."}
+{"spec":"css/custom_properties/error/brackets/paren_in_curly","input":".paren-in-curly {\n  --prop: {(};\n}\n","message":"expected \")\"."}
+{"spec":"css/custom_properties/error/brackets/square","input":".square {\n  --prop: ];\n}\n","message":"expected \";\"."}
+{"spec":"css/custom_properties/error/brackets/square_in_paren","input":".square-in-paren {\n  --prop: ([);\n}\n","message":"expected \"]\"."}
+{"spec":"css/functions/error/single_equals/no_lhs","input":"a {b: c(=d)}\n","message":"expected \")\"."}
+{"spec":"css/functions/error/single_equals/no_lhs_or_rhs","input":"a {b: c(=)}\n","message":"expected \")\"."}
+{"spec":"css/functions/error/single_equals/no_rhs","input":"a {b: c(d=)}\n","message":"Expected expression."}
+{"spec":"css/functions/var/error/empty_second_before_third","input":"a {b: var(--c, , d)}\n","message":"expected \")\"."}
+{"spec":"css/functions/var/error/invalid_second_arg_syntax","input":"// The second argument is *not* parsed as a `<declaration-value>`.\na {b: var(--c, {})}\n","message":"expected \")\"."}
+{"spec":"css/important/error/syntax/eof_after_bang","input":"// Regression test for sass/dart-sass#1049. The lack of a trailing newline is\n// necessary for the regression test.\na {b: !","message":"Expected \"important\"."}
+{"spec":"css/media/logic/error/and_after/or","input":"@media (a) or (b) and (c) {x {y: z}}\n","message":"expected \"{\"."}
+{"spec":"css/media/logic/error/and_after/type_and_not","input":"@media a and not (b) and (c) {x {y: z}}\n","message":"expected \"{\"."}
+{"spec":"css/media/logic/error/missing_whitespace/and/after_type","input":"@media a and(b) {x {y: z}}\n","message":"Expected whitespace."}
+{"spec":"css/media/logic/error/missing_whitespace/and/first","input":"@media (a) and(b) {x {y: z}}\n","message":"Expected whitespace."}
+{"spec":"css/media/logic/error/missing_whitespace/and/later","input":"@media (a) and (b) and(c) {x {y: z}}\n","message":"Expected whitespace."}
+{"spec":"css/media/logic/error/missing_whitespace/and_not/type","input":"@media a and not(b) {x {y: z}}\n","message":"Expected whitespace."}
+{"spec":"css/media/logic/error/missing_whitespace/and_not/type_and_modifier","input":"@media only a and not(b) {x {y: z}}\n","message":"Expected whitespace."}
+{"spec":"css/media/logic/error/missing_whitespace/not","input":"@media not(a) {x {y: z}}\n","message":"Expected whitespace."}
+{"spec":"css/media/logic/error/missing_whitespace/or/first","input":"@media (a) or(b) {x {y: z}}\n","message":"Expected whitespace."}
+{"spec":"css/media/logic/error/missing_whitespace/or/later","input":"@media (a) or (b) or(c) {x {y: z}}\n","message":"Expected whitespace."}
+{"spec":"css/media/logic/error/nothing_after/and/after_interpolation","input":"@media #{a} and {x {y: z}}\n","message":"expected media condition in parentheses."}
+{"spec":"css/media/logic/error/nothing_after/and/after_paren","input":"@media (a) and {x {y: z}}\n","message":"expected media condition in parentheses."}
+{"spec":"css/media/logic/error/nothing_after/and/after_type","input":"@media a and {x {y: z}}\n","message":"expected media condition in parentheses."}
+{"spec":"css/media/logic/error/nothing_after/and_not","input":"@media a and not {x {y: z}}\n","message":"expected media condition in parentheses."}
+{"spec":"css/media/logic/error/nothing_after/not","input":"@media not {x {y: z}}\n","message":"expected media condition in parentheses."}
+{"spec":"css/media/logic/error/nothing_after/or","input":"@media (a) or {x {y: z}}\n","message":"expected media condition in parentheses."}
+{"spec":"css/media/logic/error/or_after/and","input":"@media (a) and (b) or (c) {x {y: z}}\n","message":"expected \"{\"."}
+{"spec":"css/media/logic/error/or_after/interpolation","input":"@media #{\"(a)\"} or (b) {x {y: z}}\n","message":"expected \"{\"."}
+{"spec":"css/media/logic/error/or_after/type","input":"@media a or (b) {x {y: z}}\n","message":"expected \"{\"."}
+{"spec":"css/media/logic/error/or_after/type_and_not","input":"@media a and not (b) or (c) {x {y: z}}\n","message":"expected \"{\"."}
+{"spec":"css/media/logic/error/or_after/type_then_and","input":"@media a and (b) or (c) {x {y: z}}\n","message":"expected \"{\"."}
+{"spec":"css/media/range/error/invalid_binary_operator/before_colon","input":"// Even though this isn't *technically* ambiguous, disallowing it makes parsing\n// much easier because you don't have to disambiguate what the first `<` (or\n// other comparison operator) is.\n@media (1 < 2: 10px) {a {b: c}}\n","message":"expected \")\"."}
+{"spec":"css/media/range/error/invalid_binary_operator/eq","input":"@media (1 = 2 = width) {a {b: c}}\n","message":"expected \")\"."}
+{"spec":"css/media/range/error/invalid_binary_operator/gt","input":"@media (3 > width > 2 > 1) {a {b: c}}\n","message":"expected \")\"."}
+{"spec":"css/media/range/error/invalid_binary_operator/gte","input":"@media (3 >= width >= 2 >= 1) {a {b: c}}\n","message":"expected \")\"."}
+{"spec":"css/media/range/error/invalid_binary_operator/in_subexpression","input":"// Even though `1 < 2` here isn't syntactically at the top-level, because `<`\n// binds more tightly than `or`, it's disallowed because it's not in parentheses\n// or square brackets.\n@media (1 < 2 or false = width) {a {b: c}}\n","message":"expected \")\"."}
+{"spec":"css/media/range/error/invalid_binary_operator/lt","input":"@media (1 < width < 2 < 3) {a {b: c}}\n","message":"expected \")\"."}
+{"spec":"css/media/range/error/invalid_binary_operator/lte","input":"@media (1 <= width <= 2 <= 3) {a {b: c}}\n","message":"expected \")\"."}
+{"spec":"css/media/range/error/invalid_comparison/gte","input":"@media (width > = 100px) {a {b: c}}\n","message":"Expected expression."}
+{"spec":"css/media/range/error/invalid_comparison/lte","input":"@media (width < = 100px) {a {b: c}}\n","message":"Expected expression."}
+{"spec":"css/media/range/error/invalid_comparison/range_gte","input":"@media (10px > width > = 1px) {a {b: c}}\n","message":"Expected expression."}
+{"spec":"css/media/range/error/mismatched_range/gt_lt","input":"@media (1px > width < 2px) {a {b: c}}\n","message":"expected \")\"."}
+{"spec":"css/media/range/error/mismatched_range/gte_lte","input":"@media (1px >= width <= 2px) {a {b: c}}\n","message":"expected \")\"."}
+{"spec":"css/media/range/error/mismatched_range/lt_gt","input":"@media (1px < width > 2px) {a {b: c}}\n","message":"expected \")\"."}
+{"spec":"css/media/range/error/mismatched_range/lte_gte","input":"@media (1px <= width >= 2px) {a {b: c}}\n","message":"expected \")\"."}
+{"spec":"css/mixin/error/css/mixin","input":"@mixin --a {}\n","message":"Sass @mixin names beginning with -- are forbidden for forward-compatibility with plain CSS mixins."}
+{"spec":"css/plain/import/conditions/error/supports/declaration/custom_prop/empty","input":"@import url(\"a.css\") supports(--a:);\n","message":"Expected token."}
+{"spec":"css/plain/import/conditions/error/wrong_order/media_before_supports","input":"@import \"a\" (b: c) supports(d: e);\n","message":"expected \";\"."}
+{"spec":"css/plain/import/conditions/error/wrong_order/media_before_unknown_function","input":"@import \"a\" (b: c) d(e);\n","message":"expected \";\"."}
+{"spec":"css/plain/import/conditions/error/wrong_order/media_before_unknown_ident","input":"@import \"a\" (b: c) d;\n","message":"expected \";\"."}
+{"spec":"css/plain/import/conditions/error/wrong_order/supports_after_comma","input":"@import \"a\" b, supports(c: d);\n","message":"expected \";\"."}
+{"spec":"css/plain/import/conditions/error/wrong_order/unknown_function_after_comma","input":"@import \"a\" b, c(d);\n","message":"expected \";\"."}
+{"spec":"css/plain/import/conditions/error/wrong_order/url_after_comma","input":"@import \"a\" b, \"c\";\n","message":"Expected identifier."}
+{"spec":"css/propset/error/custom_property/nested/complex","input":"a { b: { --d: e {--f: g} } }\n","message":"Declarations whose names begin with \"--\" may not be nested."}
+{"spec":"css/propset/error/custom_property/nested/simple","input":"a { b: { --d: {e: f} } }\n","message":"Declarations whose names begin with \"--\" may not be nested."}
+{"spec":"css/propset/error/custom_property/simple","input":"a { b: { --d: e } }\n","message":"Declarations whose names begin with \"--\" may not be nested."}
+{"spec":"css/propset/error/value_after_propset","input":"a { b: { d: e } f }\n","message":"expected \"{\"."}
+{"spec":"css/selector/pseudoselector/error/with_attribute_mismatched/sass","input":"a:b([c)]{\n  d: e;\n}\n","message":"expected \"]\"."}
+{"spec":"css/supports/error/syntax/anything/colon","input":"@supports (a !:$) {@b}\n","message":"expected \":\"."}
+{"spec":"css/supports/error/syntax/anything/non_identifier_start","input":"@supports (1 a) {@b}\n","message":"Expected identifier."}
+{"spec":"css/supports/error/syntax/anything/not","input":"@supports (not a) {@b}\n","message":"Expected @supports condition."}
+{"spec":"css/supports/error/syntax/declaration/custom_prop/empty","input":"@supports (--a:) {@c}\n","message":"Expected token."}
+{"spec":"css/supports/error/syntax/declaration/multiple","input":"@supports (a: b) (c: d) {@e}\n","message":"expected \"{\"."}
+{"spec":"css/supports/error/syntax/declaration/not","input":"@supports (not a: b) {@c}\n","message":"Expected @supports condition."}
+{"spec":"css/supports/error/syntax/declaration/parens","input":"@supports ((a): b) {c}\n","message":"expected \")\"."}
+{"spec":"css/supports/error/syntax/function/not","input":"@supports not(:) {@b}\n","message":"Expected identifier."}
+{"spec":"css/supports/error/syntax/function/space_before_arg","input":"@supports a (b) {@b}\n","message":"Expected @supports condition."}
+{"spec":"css/supports/error/syntax/ident/interpolated_after","input":"@supports a#{b} {@c}\n","message":"Expected @supports condition."}
+{"spec":"css/supports/error/syntax/ident/interpolated_before","input":"@supports #{a}b {@c}\n","message":"Expected @supports condition."}
+{"spec":"css/supports/error/syntax/ident/plain","input":"@supports a {@b}\n","message":"Expected @supports condition."}
+{"spec":"css/supports/error/syntax/ident_after_not","input":"@supports not a {@b}\n","message":"Expected @supports condition."}
+{"spec":"css/supports/error/syntax/none","input":"@supports {@a}\n","message":"expected \"(\"."}
+{"spec":"css/supports/error/syntax/operator/and_after_not","input":"@supports not (a: b) and (c: d) {@e}\n","message":"expected \"{\"."}
+{"spec":"css/supports/error/syntax/operator/lonely_not","input":"@supports not {@c}\n","message":"expected \"(\"."}
+{"spec":"css/supports/error/syntax/operator/not_after_and","input":"@supports (a: b) and (not c: d) {@e}\n","message":"Expected @supports condition."}
+{"spec":"css/supports/error/syntax/operator/not_function_after_and","input":"@supports (a: b) and not() {@c}\n","message":"\"not\" is not a valid identifier here."}
+{"spec":"css/supports/error/syntax/operator/or_after_and","input":"@supports (a: b) and (c: d) or (e: f) {@g}\n","message":"Expected \"and\"."}
+{"spec":"css/supports/error/syntax/operator/trailing_and","input":"@supports (a: b) and {@c}\n","message":"expected \"(\"."}
+{"spec":"css/supports/error/syntax/operator/trailing_or","input":"@supports (a: b) or {@c}\n","message":"expected \"(\"."}
+{"spec":"css/supports/error/syntax/raw_declaration","input":"@supports a: b {@c}\n","message":"Expected @supports condition."}
+{"spec":"css/unicode_range/error/escaped_u","input":"a {b: \\55+?}\n","message":"Expected expression."}
+{"spec":"css/unicode_range/error/ident_minus_space_ident","input":"a {b: U+abc- def}\n","message":"Expected hex digit."}
+{"spec":"css/unicode_range/error/minus_ident_minus","input":"a {b: u+123-abc-def}\n","message":"Expected end of identifier."}
+{"spec":"css/unicode_range/error/minus_number_minus_ident","input":"a {b: U+123-456-ABC}\n","message":"Expected end of identifier."}
+{"spec":"css/unicode_range/error/no_digits","input":"a {b: U+}\n","message":"Expected hex digit or \"?\"."}
+{"spec":"css/unicode_range/error/nothing_after_minus","input":"a {b: U+abc-}\n","message":"Expected hex digit."}
+{"spec":"css/unicode_range/error/question_mark_after_minus","input":"a {b: u+abc-de?}\n","message":"expected \";\"."}
+{"spec":"css/unicode_range/error/too_many/after_minus/decimal_digits","input":"a {b: U+abc-1234567}\n","message":"Expected at most 6 digits."}
+{"spec":"css/unicode_range/error/too_many/after_minus/hex_digits","input":"a {b: U+abc-abcdefa}\n","message":"Expected at most 6 digits."}
+{"spec":"css/unicode_range/error/too_many/decimal_digits","input":"a {b: U+1234567}\n","message":"Expected at most 6 digits."}
+{"spec":"css/unicode_range/error/too_many/hex_digits","input":"a {b: U+ABCDEFA}\n","message":"Expected at most 6 digits."}
+{"spec":"css/unicode_range/error/too_many/question_marks/after_decimal","input":"a {b: U+12345??}\n","message":"Expected at most 6 digits."}
+{"spec":"css/unicode_range/error/too_many/question_marks/after_question_mark","input":"a {b: U+???????}\n","message":"Expected at most 6 digits."}
+{"spec":"css/unknown_directive/error/in_declaration","input":"// Unknown at-rules aren't allowed in property declarations.\n.x {\n  y: {\n    @asdf;\n  }\n}\n","message":"This at-rule is not allowed here."}
+{"spec":"css/unknown_directive/error/in_function","input":"// Unknown at-rules aren't allowed in functions.\n@function foo() {\n  @asdf;\n  @return null;\n}\n","message":"This at-rule is not allowed here."}
+{"spec":"css/unknown_directive/error/interpolation/in_declaration","input":"// Unknown at-rules aren't allowed in property declarations.\n.x {\n  y: {\n    @#{\"asdf\"};\n  }\n}\n","message":"Expected identifier."}
+{"spec":"css/unknown_directive/error/interpolation/in_function","input":"// Unknown at-rules aren't allowed in functions.\n@function foo() {\n  @#{\"asdf\"};\n  @return null;\n}\n","message":"Expected identifier."}
+{"spec":"css/unknown_directive/error/interpolation/space_after_at","input":"// No whitespace is allowed between the @ and the rule name.\n@ #{\"unknown\"};\n","message":"Expected identifier."}
+{"spec":"css/unknown_directive/error/space_after_at","input":"// No whitespace is allowed between the @ and the rule name.\n@ unknown;\n","message":"Expected identifier."}
+{"spec":"directives/forward/error/syntax/after/at_rule/css","input":"@keyframes a {};\n@forward \"b\";\n","message":"@forward rules must be written before any other rules."}
+{"spec":"directives/forward/error/syntax/after/at_rule/import","input":"@import \"a\";\n@forward \"b\";\n","message":"@forward rules must be written before any other rules."}
+{"spec":"directives/forward/error/syntax/after/at_rule/sass","input":"@if true {};\n@forward \"a\";\n","message":"@forward rules must be written before any other rules."}
+{"spec":"directives/forward/error/syntax/after/at_rule/unknown","input":"@a;\n@forward \"b\";\n","message":"@forward rules must be written before any other rules."}
+{"spec":"directives/forward/error/syntax/after/style_rule","input":"a {};\n@forward \"b\";\n","message":"@forward rules must be written before any other rules."}
+{"spec":"directives/forward/error/syntax/as/asterisk","input":"@forward \"a\" as *;\n","message":"Expected identifier."}
+{"spec":"directives/forward/error/syntax/as/invalid","input":"@forward \"a\" as 1-*;\n","message":"Expected identifier."}
+{"spec":"directives/forward/error/syntax/as/no_star","input":"@forward \"a\" as foo;\n","message":"expected \"*\"."}
+{"spec":"directives/forward/error/syntax/as/nothing","input":"@forward \"a\" as;\n","message":"Expected identifier."}
+{"spec":"directives/forward/error/syntax/empty","input":"@forward;\n","message":"Expected string."}
+{"spec":"directives/forward/error/syntax/hide/and_show","input":"@forward \"a\" hide b show c;\n","message":"expected \";\"."}
+{"spec":"directives/forward/error/syntax/hide/empty_variable","input":"@forward \"a\" hide $;\n","message":"Expected variable, mixin, or function name"}
+{"spec":"directives/forward/error/syntax/hide/invalid","input":"@forward \"a\" hide 1;\n","message":"Expected variable, mixin, or function name"}
+{"spec":"directives/forward/error/syntax/hide/nothing","input":"@forward \"a\" hide;\n","message":"Expected variable, mixin, or function name"}
+{"spec":"directives/forward/error/syntax/hide/trailing_comma","input":"@forward \"a\" hide b,;\n","message":"Expected variable, mixin, or function name"}
+{"spec":"directives/forward/error/syntax/show/and_hide","input":"@forward \"a\" show b hide c;\n","message":"expected \";\"."}
+{"spec":"directives/forward/error/syntax/show/empty_variable","input":"@forward \"a\" show $;\n","message":"Expected variable, mixin, or function name"}
+{"spec":"directives/forward/error/syntax/show/invalid","input":"@forward \"a\" show 1;\n","message":"Expected variable, mixin, or function name"}
+{"spec":"directives/forward/error/syntax/show/nothing","input":"@forward \"a\" show;\n","message":"Expected variable, mixin, or function name"}
+{"spec":"directives/forward/error/syntax/show/trailing_comma","input":"@forward \"a\" show b,;\n","message":"Expected variable, mixin, or function name"}
+{"spec":"directives/forward/error/syntax/url/unquoted","input":"@forward foo;\n","message":"Expected string."}
+{"spec":"directives/forward/error/syntax/with/before_as","input":"@forward \"other\" with ($a: b) as c-*;\n","message":"expected \";\"."}
+{"spec":"directives/forward/error/syntax/with/before_hide","input":"@forward \"other\" with ($a: b) hide c;\n","message":"expected \";\"."}
+{"spec":"directives/forward/error/syntax/with/before_show","input":"@forward \"other\" with ($a: b) show c;\n","message":"expected \";\"."}
+{"spec":"directives/forward/error/syntax/with/empty","input":"@forward \"other\" with ();\n","message":"expected \"$\"."}
+{"spec":"directives/forward/error/syntax/with/extra_comma","input":"@forward \"other\" with ($a: b,,);\n","message":"expected \")\"."}
+{"spec":"directives/forward/error/syntax/with/missing_keyword","input":"@forward \"other\" with (a);\n","message":"expected \"$\"."}
+{"spec":"directives/forward/error/syntax/with/missing_value","input":"@forward \"other\" with ($a);\n","message":"expected \":\"."}
+{"spec":"directives/forward/error/syntax/with/namespace_variable","input":"@forward \"other\" with (a.$b: c);\n","message":"expected \"$\"."}
+{"spec":"directives/forward/error/syntax/with/no_arguments","input":"@forward \"other\" with;\n","message":"expected \"(\"."}
+{"spec":"directives/forward/error/syntax/with/space_after_dollar","input":"@forward \"other\" with ($ a: b);\n","message":"Expected identifier."}
+{"spec":"directives/forward/error/syntax/within/function","input":"@function a() {\n  @forward \"b\";\n}\n","message":"This at-rule is not allowed here."}
+{"spec":"directives/forward/error/syntax/within/mixin","input":"@mixin a {\n  @forward \"b\";\n}\n","message":"This at-rule is not allowed here."}
+{"spec":"directives/forward/error/syntax/within/style_rule","input":"a {\n  @forward \"b\";\n}\n","message":"This at-rule is not allowed here."}
+{"spec":"directives/function/name/error/special/and/lowercase","input":"@function and() {@return 1}\n","message":"Invalid function name."}
+{"spec":"directives/function/name/error/special/element/no_prefix/lowercase","input":"@function element() {@return 1}\n","message":"Invalid function name."}
+{"spec":"directives/function/name/error/special/element/prefix/lowercase","input":"@function -a-element() {@return 1}\n","message":"Invalid function name."}
+{"spec":"directives/function/name/error/special/expression/no_prefix/lowercase","input":"@function expression() {@return 1}\n","message":"Invalid function name."}
+{"spec":"directives/function/name/error/special/not/lowercase","input":"@function not() {@return 1}\n","message":"Invalid function name."}
+{"spec":"directives/function/name/error/special/or/lowercase","input":"@function or() {@return 1}\n","message":"Invalid function name."}
+{"spec":"directives/function/name/error/special/type/no_prefix/lowercase","input":"@function type() {@return 1}\na {b: type()}\n","message":"This name is reserved for the plain-CSS function."}
+{"spec":"directives/function/name/error/special/type/no_prefix/uppercase","input":"@function TYPE() {@return 1}\na {b: TYPE()}\n","message":"This name is reserved for the plain-CSS function."}
+{"spec":"directives/function/name/error/special/url/no_prefix/lowercase","input":"@function url() {@return 1}\n","message":"Invalid function name."}
+{"spec":"directives/if/error/syntax/else/partial_if","input":"// Regression test for sass/dart-sass#1029. The lack of a trailing newline is\n// necessary for the regression test.\n@if a {}\n@else i","message":"expected \"{\"."}
+{"spec":"directives/mixin/error/duplicate_parameter/non_rest","input":"@mixin a($b, $b) {}\n","message":"Duplicate parameter."}
+{"spec":"directives/mixin/error/duplicate_parameter/rest","input":"@mixin a($b, $b...) {}\n","message":"Duplicate parameter."}
+{"spec":"directives/use/error/syntax/after/at_rule/css","input":"@keyframes foo {};\n@use \"other\";\n","message":"@use rules must be written before any other rules."}
+{"spec":"directives/use/error/syntax/after/at_rule/import","input":"@import \"other1\";\n@use \"other2\";\n","message":"@use rules must be written before any other rules."}
+{"spec":"directives/use/error/syntax/after/at_rule/sass","input":"@if true {};\n@use \"other\";\n","message":"@use rules must be written before any other rules."}
+{"spec":"directives/use/error/syntax/after/at_rule/unknown","input":"@fblthp;\n@use \"other\";\n","message":"@use rules must be written before any other rules."}
+{"spec":"directives/use/error/syntax/after/style_rule","input":"a {};\n@use \"other\";\n","message":"@use rules must be written before any other rules."}
+{"spec":"directives/use/error/syntax/as_invalid","input":"@use \"foo\" as 1;\n","message":"Expected identifier."}
+{"spec":"directives/use/error/syntax/as_nothing","input":"@use \"foo\" as;\n","message":"Expected identifier."}
+{"spec":"directives/use/error/syntax/empty","input":"@use;\n","message":"Expected string."}
+{"spec":"directives/use/error/syntax/member/function/definition","input":"@function namespace.member() {@return null}\n","message":"expected \"(\"."}
+{"spec":"directives/use/error/syntax/member/function/no_member","input":"a {a: namespace.()}\n","message":"Expected identifier."}
+{"spec":"directives/use/error/syntax/member/function/no_namespace","input":"a {a: .member()}\n","message":"Expected digit."}
+{"spec":"directives/use/error/syntax/member/function/private","input":"a {a: namespace._member()}\n","message":"Private members can't be accessed from outside their modules."}
+{"spec":"directives/use/error/syntax/member/identifier_only","input":"// A namespaced identifier with neither parentheses for a function nor a leading\n// dollar sign for a variable is invalid syntax.\na {a: namespace.member}\n","message":"expected \"(\"."}
+{"spec":"directives/use/error/syntax/member/mixin/definition","input":"@mixin namespace.member() {}\n","message":"expected \"{\"."}
+{"spec":"directives/use/error/syntax/member/mixin/no_member","input":"a {@include namespace.}\n","message":"Expected identifier."}
+{"spec":"directives/use/error/syntax/member/mixin/no_namespace","input":"a {@include .member}\n","message":"Expected identifier."}
+{"spec":"directives/use/error/syntax/member/mixin/private","input":"a {@include namespace._member}\n","message":"Private members can't be accessed from outside their modules."}
+{"spec":"directives/use/error/syntax/member/unused_private","input":"// Private member usage is a syntax error, so it should fail at parse time\n// without needing to be executed.\n@function foo() {\n  @debug namespace.$_member;\n}\n","message":"Private members can't be accessed from outside their modules."}
+{"spec":"directives/use/error/syntax/member/variable/global","input":"namespace.$member: value !global;\n","message":"!global isn't allowed for variables in other modules."}
+{"spec":"directives/use/error/syntax/member/variable/no_member","input":"a {a: namespace.$}\n","message":"Expected identifier."}
+{"spec":"directives/use/error/syntax/member/variable/no_namespace","input":"a {a: $.member}\n","message":"Expected identifier."}
+{"spec":"directives/use/error/syntax/member/variable/private","input":"a {a: namespace.$_member}\n","message":"Private members can't be accessed from outside their modules."}
+{"spec":"directives/use/error/syntax/url/empty","input":"@use \"\";\n","message":"The default namespace \"\" is not a valid Sass identifier."}
+{"spec":"directives/use/error/syntax/url/non_identifier","input":"@use \"123\";\n","message":"The default namespace \"123\" is not a valid Sass identifier."}
+{"spec":"directives/use/error/syntax/url/unquoted","input":"@use foo;\n","message":"Expected string."}
+{"spec":"directives/use/error/syntax/with/before_as","input":"@use \"other\" with ($a: b) as c;\n\n","message":"expected \";\"."}
+{"spec":"directives/use/error/syntax/with/default","input":"@use \"other\" with ($a: b !default);\n","message":"expected \")\"."}
+{"spec":"directives/use/error/syntax/with/empty","input":"@use \"other\" with ();\n","message":"expected \"$\"."}
+{"spec":"directives/use/error/syntax/with/extra_comma","input":"@use \"other\" with ($a: b,,);\n","message":"expected \")\"."}
+{"spec":"directives/use/error/syntax/with/missing_keyword","input":"@use \"other\" with (a);\n","message":"expected \"$\"."}
+{"spec":"directives/use/error/syntax/with/missing_value","input":"@use \"other\" with ($a);\n","message":"expected \":\"."}
+{"spec":"directives/use/error/syntax/with/namespace_variable","input":"@use \"other\" with (a.$b: c);\n","message":"expected \"$\"."}
+{"spec":"directives/use/error/syntax/with/no_arguments","input":"@use \"other\" with;\n","message":"expected \"(\"."}
+{"spec":"directives/use/error/syntax/with/space_after_dollar","input":"@use \"other\" with ($ a: b);\n","message":"Expected identifier."}
+{"spec":"directives/use/error/syntax/within/function","input":"@function foo {\n  @use \"other\";\n}\n","message":"expected \"(\"."}
+{"spec":"directives/use/error/syntax/within/mixin","input":"@mixin foo {\n  @use \"other\";\n}\n","message":"This at-rule is not allowed here."}
+{"spec":"directives/use/error/syntax/within/style_rule","input":"a {\n  @use \"other\";\n}\n","message":"This at-rule is not allowed here."}
+{"spec":"directives/use/error/with/repeated_variable","input":"@use \"other\" with ($a: b, $a: c);\n","message":"The same variable may only be configured once."}
+{"spec":"expressions/if/error/and/else","input":"a {b: if(css() and else: c)}\n","message":"expected \"(\"."}
+{"spec":"expressions/if/error/and/empty","input":"a {b: if(css(1) and: c)}\n","message":"Expected identifier."}
+{"spec":"expressions/if/error/and/not","input":"a {b: if(css(1) and not css(2): c)}\n","message":"expected \"(\"."}
+{"spec":"expressions/if/error/and/or","input":"a {b: if(css(1) and css(2) or css(3): c)}\n","message":"expected \":\"."}
+{"spec":"expressions/if/error/invalid_function_name/and/lowercase","input":"a {b: if(not and(): d)}\n","message":"Whitespace is required between \"and\" and \"(\""}
+{"spec":"expressions/if/error/invalid_function_name/and/uppercase","input":"a {b: if(not AND(): d)}\n","message":"Whitespace is required between \"AND\" and \"(\""}
+{"spec":"expressions/if/error/invalid_function_name/not/lowercase","input":"a {b: if(not not(): d)}\n","message":"Whitespace is required between \"not\" and \"(\""}
+{"spec":"expressions/if/error/invalid_function_name/not/uppercase","input":"a {b: if(not NOT(): d)}\n","message":"Whitespace is required between \"NOT\" and \"(\""}
+{"spec":"expressions/if/error/invalid_function_name/or/lowercase","input":"a {b: if(not or(): d)}\n","message":"Whitespace is required between \"or\" and \"(\""}
+{"spec":"expressions/if/error/invalid_function_name/or/uppercase","input":"a {b: if(not OR(): d)}\n","message":"Whitespace is required between \"OR\" and \"(\""}
+{"spec":"expressions/if/error/missing_whitepsace/after_and/full","input":"a {b: if(css(1) and(css(2)): d)}\n","message":"Whitespace is required between \"and\" and \"(\""}
+{"spec":"expressions/if/error/missing_whitepsace/after_and/raw","input":"a {b: if(var(--clause-and) css(1) and(css(2)): d)}\n","message":"Whitespace is required between \"and\" and \"(\""}
+{"spec":"expressions/if/error/missing_whitepsace/after_not","input":"a {b: if(not(css()): d)}\n","message":"Whitespace is required between \"not\" and \"(\""}
+{"spec":"expressions/if/error/missing_whitepsace/after_or/full","input":"a {b: if(css(1) or(css(2)): d)}\n","message":"Whitespace is required between \"and\" and \"(\""}
+{"spec":"expressions/if/error/missing_whitepsace/after_or/raw","input":"a {b: if(var(--clause-or) css(1) or(css(2)): d)}\n","message":"Whitespace is required between \"or\" and \"(\""}
+{"spec":"expressions/if/error/not/and","input":"a {b: if(not css(1) and css(2): c)}\n","message":"expected \":\"."}
+{"spec":"expressions/if/error/not/else","input":"a {b: if(not else: c)}\n","message":"expected \"(\"."}
+{"spec":"expressions/if/error/not/empty","input":"a {b: if(not: c)}\n","message":"Expected identifier."}
+{"spec":"expressions/if/error/not/not","input":"a {b: if(not not css(): c)}\n","message":"expected \"(\"."}
+{"spec":"expressions/if/error/not/or","input":"a {b: if(not css(1) or css(2): c)}\n","message":"expected \":\"."}
+{"spec":"expressions/if/error/or/and","input":"a {b: if(css(1) or css(2) and css(3): c)}\n","message":"expected \":\"."}
+{"spec":"expressions/if/error/or/else","input":"a {b: if(css(1) or else: c)}\n","message":"expected \"(\"."}
+{"spec":"expressions/if/error/or/empty","input":"a {b: if(css(1) or: c)}\n","message":"Expected identifier."}
+{"spec":"expressions/if/error/or/not","input":"a {b: if(css(1) or not css(2): c)}\n","message":"expected \"(\"."}
+{"spec":"expressions/if/error/paren/else","input":"a {b: if((else): c)}\n","message":"expected \"(\"."}
+{"spec":"expressions/if/error/paren/empty","input":"a {b: if((): c)}\n","message":"Expected identifier."}
+{"spec":"expressions/if/error/raw/and/else","input":"a {b: if(css() var(--and) else: c)}\n","message":"expected \"(\"."}
+{"spec":"expressions/if/error/raw/and/not","input":"a {b: if(css(1) var(--and) not css(2): c)}\n","message":"expected \"(\"."}
+{"spec":"expressions/if/error/raw/and/or","input":"a {b: if(css(1) and css(2) var(--and) vss(3) or css(4): c)}\n","message":"expected \":\"."}
+{"spec":"expressions/if/error/raw/not/else","input":"a {b: if(var(--not) else: c)}\n","message":"expected \"(\"."}
+{"spec":"expressions/if/error/raw/not/not","input":"a {b: if(not var(--not) css(): c)}\n","message":"expected \":\"."}
+{"spec":"expressions/if/error/raw/not/operator","input":"a {b: if(not css(1) var(--and) css(2): c)}\n","message":"expected \":\"."}
+{"spec":"expressions/if/error/raw/or/and","input":"a {b: if(css(1) or css(2) var(--or) vss(3) and css(4): c)}\n","message":"expected \":\"."}
+{"spec":"expressions/if/error/raw/or/else","input":"a {b: if(css() var(--or) else: c)}\n","message":"expected \"(\"."}
+{"spec":"expressions/if/error/raw/or/not","input":"a {b: if(css(1) var(--or) not css(2): c)}\n","message":"expected \"(\"."}
+{"spec":"expressions/if/error/raw/paren/clause","input":"a {b: if(css(1) (var(--and-clause)): c)}\n","message":"expected \":\"."}
+{"spec":"expressions/if/error/raw/paren/not","input":"a {b: if((var(--not)) css(): c)}\n","message":"expected \":\"."}
+{"spec":"expressions/if/error/raw/paren/operator","input":"a {b: if(css(1) (var(--and)) css(2): c)}\n","message":"expected \":\"."}
+{"spec":"expressions/if/error/raw/with_sass/adjacent/after/1/direct","input":"a {b: if(var(--not) sass(true): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/adjacent/after/1/nested","input":"a {b: if(var(--not) (sass(true)): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/adjacent/after/2/direct","input":"a {b: if(var(--clause) var(--and) sass(true): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/adjacent/after/2/nested","input":"a {b: if(var(--clause) var(--and) (sass(true)): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/adjacent/before/direct","input":"a {b: if(sass(true) var(--and-clause): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/adjacent/before/nested","input":"a {b: if((sass(true)) var(--and-clause): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/and/after/clause/direct","input":"a {b: if(css(1) and var(--clause-and) sass(true): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/and/after/clause/nested","input":"a {b: if(css(1) and var(--clause-and) (sass(true)): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/and/after/operator/direct","input":"a {b: if(css(1) and css(2) var(--and) sass(true): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/and/after/operator/nested","input":"a {b: if(css(1) and css(2) var(--and) (sass(true)): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/and/before/clause/direct","input":"a {b: if(sass(true) and css(1) var(--and-clause): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/and/before/clause/nested","input":"a {b: if((sass(true)) and css(1) var(--and-clause): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/and/before/operator/direct","input":"a {b: if(sass(true) and css(1) var(--and) css(2): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/and/before/operator/nested","input":"a {b: if((sass(true)) and css(1) var(--and) css(2): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/or/after/clause/direct","input":"a {b: if(css(1) or var(--clause-or) sass(true): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/or/after/clause/nested","input":"a {b: if(css(1) or var(--clause-or) (sass(true)): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/or/after/operator/direct","input":"a {b: if(css(1) or css(2) var(--or) sass(true): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/or/after/operator/nested","input":"a {b: if(css(1) or css(2) var(--or) (sass(true)): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/or/before/clause/direct","input":"a {b: if(sass(true) or css(1) var(--or-clause): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/or/before/clause/nested","input":"a {b: if((sass(true)) or css(1) var(--or-clause): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/or/before/operator/direct","input":"a {b: if(sass(true) or css(1) var(--or) css(2): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/raw/with_sass/or/before/operator/nested","input":"a {b: if((sass(true)) or css(1) var(--or) css(2): c)}\n","message":"if() conditions with arbitrary substitutions may not contain sass() expressions."}
+{"spec":"expressions/if/error/semicolon/comma","input":"a {b: if(css(1): c, css(2): d)}\n","message":"expected \")\"."}
+{"spec":"expressions/if/error/semicolon/multiple/end","input":"a {b: if(css(): c;;)}\n","message":"Expected identifier."}
+{"spec":"expressions/if/error/semicolon/multiple/middle","input":"a {b: if(css(1): c;; css(2): d)}\n","message":"Expected identifier."}
+{"spec":"expressions/syntax/error/single_dot","input":"a {a: .}\n","message":"Expected digit."}
+{"spec":"libsass-closed-issues/issue_1093/argument/function","input":"@function foo($bar:#{}) {\n  @return $bar;\n}\n\n$foo: foo();\n","message":"Expected expression."}
+{"spec":"libsass-closed-issues/issue_1093/argument/mixin","input":"@mixin foo($bar:#{}) {\n  @return $bar;\n}\n\nfoo {\n  @include foo;\n}\n","message":"Expected expression."}
+{"spec":"libsass-closed-issues/issue_1093/assignment","input":"$foo: #{};\n","message":"Expected expression."}
+{"spec":"libsass-closed-issues/issue_1093/parameter/function","input":"@function foo($bar) {\n  @return $bar;\n}\n\n$foo: foo(#{});\n","message":"Expected expression."}
+{"spec":"libsass-closed-issues/issue_1093/parameter/mixin","input":"@mixin foo($bar) {\n  a: $bar;\n}\n\nfoo {\n  @include foo(#{});\n}\n","message":"Expected expression."}
+{"spec":"libsass-closed-issues/issue_1093/property","input":"foo {\n  bar: #{};\n}\n","message":"Expected expression."}
+{"spec":"libsass-closed-issues/issue_1355","input":"@function test() {\n  @return;\n}\n\ndiv {\n  x: type-of(test());\n}","message":"Expected expression."}
+{"spec":"libsass-closed-issues/issue_1537","input":"$map: (\n  a: 1, two, 3,\n  foo: 'bar'\n);\n\ntest {\n  a: map-get($map, a);\n  type: type-of(map-get($map, a));\n  keys: map-keys($map);\n  try: map-get($map, two);\n}\n","message":"expected \":\"."}
+{"spec":"libsass-closed-issues/issue_1550/each_embedded","input":"@each $i in (1) {\n  @function foo() {\n    @return 'foo';\n  }\n}\n","message":"Functions may not be declared in control directives."}
+{"spec":"libsass-closed-issues/issue_1550/for_embedded","input":"@for $i from 1 through 2 {\n  @function foo() {\n    @return 'foo';\n  }\n}\n","message":"Functions may not be declared in control directives."}
+{"spec":"libsass-closed-issues/issue_1550/if_embedded","input":"@if (true) {\n  @function foo() {\n    @return 'foo';\n  }\n}\n","message":"Functions may not be declared in control directives."}
+{"spec":"libsass-closed-issues/issue_1550/mixin_embedded","input":"@mixin foo() {\n  @function foo() {\n    @return 'foo';\n  }\n}\n","message":"Mixins may not contain function declarations."}
+{"spec":"libsass-closed-issues/issue_1550/while_embedded","input":"$i: 1;\n@while $i == 1 {\n  @function foo() {\n    @return 'foo';\n  }\n  $i: $i + 1;\n}\n","message":"Functions may not be declared in control directives."}
+{"spec":"libsass-closed-issues/issue_1658","input":"@else{}\n","message":"This at-rule is not allowed here."}
+{"spec":"libsass-closed-issues/issue_1681/element","input":"@function element() {\n  @return null;\n}\n","message":"Invalid function name."}
+{"spec":"libsass-closed-issues/issue_1681/expression","input":"@function expression() {\n  @return null;\n}\n","message":"Invalid function name."}
+{"spec":"libsass-closed-issues/issue_1681/url","input":"@function url() {\n  @return null;\n}\n","message":"Invalid function name."}
+{"spec":"libsass-closed-issues/issue_1803/nested","input":"a {\n  display: block\n\n  b {\n    c {\n      foo: bar;\n    }\n  }\n}\n","message":"expected \":\"."}
+{"spec":"libsass-closed-issues/issue_1941/function_function","input":"@function parent() {\n  @function nested() {\n    @return foo;\n  }\n\n  @return nested();\n}\n\n\ntest {\n  foo: parent();\n}\n","message":"This at-rule is not allowed here."}
+{"spec":"libsass-closed-issues/issue_1941/function_mixin","input":"@function parent() {\n  @mixin nested {\n    foo: bar;\n  }\n\n  @include nested;\n}\n\n\ntest {\n  foo: parent();\n}\n","message":"This at-rule is not allowed here."}
+{"spec":"libsass-closed-issues/issue_1941/mixin_function","input":"@mixin parent {\n  @function nested() {\n    @return foo;\n  }\n\n  foo: nested();\n}\n\n\ntest {\n  @include parent;\n}\n","message":"Mixins may not contain function declarations."}
+{"spec":"libsass-closed-issues/issue_1941/mixin_mixin","input":"@mixin parent {\n  @mixin nested {\n    foo: bar;\n  }\n\n  @include nested;\n}\n\n\ntest {\n  @include parent;\n}\n","message":"Mixins may not contain mixin declarations."}
+{"spec":"libsass-closed-issues/issue_2081","input":"$foo: #{bar();};\n","message":"expected \"}\"."}
+{"spec":"libsass-closed-issues/issue_2143","input":"$map:;","message":"Expected expression."}
+{"spec":"libsass-closed-issues/issue_2371","input":"#{a==b}\n","message":"expected \"{\"."}
+{"spec":"libsass-closed-issues/issue_2569","input":"@function test() {\n  @if (false) {\n    @return 0;\n  } @else {\n    opacity: 1;\n  }\n}\n\n.my-module {\n  opacity: test();\n}","message":"@function rules may not contain declarations."}
+{"spec":"libsass-closed-issues/issue_674","input":"\n$base-path:'../images/';\n$base-attr:'data-';\n\n@function url($src, $path:''){\n  @return unquote('url('+$base-path + $path+ $src +')');\n}\n@function url2($src, $path:''){\n  @return unquote('url('+ $base-path + $path+ $src +')');\n}\n@function attr($arg1, $arg2:''){\n  @return unquote('attr('+$base-attr + $arg1 + $arg2 +')');\n}\n\ndiv {\n    background: url('image.png');\n    background: url('image.png','img/');\n    background: url2('image.png','img/');\n\n  &:after {\n    content: attr(value);\n    content: attr(value, -extra);\n    content: url('icon.png');\n    content: url('icon.png','gfx/');\n    content: url2('icon.png','gfx/');\n  }\n}\n","message":"Invalid function name."}
+{"spec":"libsass-closed-issues/issue_713/and","input":"@function and() {\n  @return \"and\";\n}\n\ntest {\n  and: and();\n}\n","message":"Invalid function name."}
+{"spec":"libsass-closed-issues/issue_713/not","input":"@function not() {\n  @return \"not\";\n}\n\ntest {\n  not: not();\n}\n","message":"Invalid function name."}
+{"spec":"libsass-closed-issues/issue_713/or","input":"@function or() {\n  @return \"or\";\n}\n\ntest {\n  or: or();\n}\n","message":"Invalid function name."}
+{"spec":"libsass-closed-issues/issue_945","input":".a {\n  b: c;\n  d:\n}\n","message":"Expected expression."}
+{"spec":"libsass-todo-issues/issue_1096","input":"// line-endings in this file must be CRLF\r\n@import url(\"foo\\\r\nbar\");\r\n@import url(\"foo\r\nbar\");\r\n@import url(foo\r\nbar);\r\n","message":"Expected \"."}
+{"spec":"libsass-todo-issues/issue_1694/quoted-right-paren","input":"test {\n  filter: progid:DXImageTransform.Microsoft.Alpha(opacity=20\\);\n}\n","message":"expected \")\"."}
+{"spec":"libsass-todo-issues/issue_2016","input":"$_: ___((Classes and IDs must follow a specific grammar. And this thing here doesn’t.));","message":"Expected identifier."}
+{"spec":"libsass-todo-issues/issue_221260","input":"@H#{[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[}","message":"Expected expression."}
+{"spec":"non_conformant/errors/fn-varargs/at-start","input":"@function test($rest...,$param) {}","message":"expected \")\"."}
+{"spec":"non_conformant/errors/fn-varargs/multiple","input":"@function test($param...,$rest...) {}","message":"expected \")\"."}
+{"spec":"non_conformant/errors/fn-varargs/with-default","input":"@function test($param...:\"default\") {}","message":"expected \")\"."}
+{"spec":"non_conformant/errors/import/file/control-else","input":"@if (false) {\r\n} @else {\r\n  @import '_include';\r\n}\r\n","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/file/control-if","input":"@if (true) {\r\n  @import '_include';\r\n}\r\n","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/file/loop/each","input":"@each $i in (1) {\r\n  @import '_include';\r\n}\r\n","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/file/loop/for","input":"@for $i from 1 through 2 {\r\n  @import '_include';\r\n}\r\n","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/file/loop/while","input":"$count: 0;\r\n@while ($count < 1) {\r\n  @import '_include';\r\n  $count: $count + 1;\r\n}\r\n","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/file/mixin/control-else/inside","input":"@mixin do_import() {\r\n  @if (false) {\r\n  } @else {\r\n    @import '_include';\r\n  }\r\n}\r\n\r\nfoo {\r\n  @include do_import();\r\n}","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/file/mixin/control-else/outside","input":"@mixin do_import() {\r\n  @import '_include';\r\n}\r\n\r\n@if (false) {\r\n} @else {\r\n  @include do_import();\r\n}\r\n","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/file/mixin/control-if/inside","input":"@mixin do_import() {\r\n  @if (true) {\r\n    @import '_include';\r\n  }\r\n}\r\n\r\nfoo {\r\n  @include do_import();\r\n}","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/file/mixin/control-if/outside","input":"@mixin do_import() {\r\n  @import '_include';\r\n}\r\n\r\n@if (true) {\r\n  @include do_import();\r\n}","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/miss/control-else","input":"@if (false) {\r\n} @else {\r\n  @import '_include';\r\n}\r\n","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/miss/control-if","input":"@if (true) {\r\n  @import '_include';\r\n}\r\n","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/miss/loop/each","input":"@each $i in (1) {\r\n  @import '_include';\r\n}\r\n","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/miss/loop/for","input":"@for $i from 1 through 2 {\r\n  @import '_include';\r\n}\r\n","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/miss/loop/while","input":"$count: 0;\r\n@while ($count < 1) {\r\n  @import '_include';\r\n  $count: $count + 1;\r\n}\r\n","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/miss/mixin/control-else/inside","input":"@mixin do_import() {\r\n  @if (false) {\r\n  } @else {\r\n    @import '_include';\r\n  }\r\n}\r\n\r\nfoo {\r\n  @include do_import();\r\n}","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/miss/mixin/control-else/outside","input":"@mixin do_import() {\r\n  @import '_include';\r\n}\r\n\r\n@if (false) {\r\n} @else {\r\n  @include do_import();\r\n}\r\n","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/miss/mixin/control-if/inside","input":"@mixin do_import() {\r\n  @if (true) {\r\n    @import '_include';\r\n  }\r\n}\r\n\r\nfoo {\r\n  @include do_import();\r\n}","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/import/miss/mixin/control-if/outside","input":"@mixin do_import() {\r\n  @import '_include';\r\n}\r\n\r\n@if (true) {\r\n  @include do_import();\r\n}","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/invalid-parent/function-in-each","input":"@each $item in (a, b) {\r\n  @function foo() {}\r\n}","message":"Functions may not be declared in control directives."}
+{"spec":"non_conformant/errors/invalid-parent/function-in-for","input":"@for $i from 1 through 1 {\r\n  @function foo() {}\r\n}","message":"Functions may not be declared in control directives."}
+{"spec":"non_conformant/errors/invalid-parent/function-in-function","input":"@function foo () {\r\n  @function bar() {}\r\n}","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/invalid-parent/function-in-if","input":"@if (true) {\r\n  @function foo() {}\r\n}","message":"Functions may not be declared in control directives."}
+{"spec":"non_conformant/errors/invalid-parent/function-in-mixin","input":"@mixin mix() {\r\n  @function foo() {}\r\n}\r\nfoo {\r\n  bar: include mix();\r\n}","message":"Mixins may not contain function declarations."}
+{"spec":"non_conformant/errors/invalid-parent/function-in-while","input":"@while (false) {\r\n  @function foo() {}\r\n}","message":"Functions may not be declared in control directives."}
+{"spec":"non_conformant/errors/invalid-parent/mixin-in-each","input":"@each $item in (a, b) {\r\n  @mixin foo() {}\r\n}","message":"Mixins may not be declared in control directives."}
+{"spec":"non_conformant/errors/invalid-parent/mixin-in-for","input":"@for $i from 1 through 1 {\r\n  @mixin foo() {}\r\n}","message":"Mixins may not be declared in control directives."}
+{"spec":"non_conformant/errors/invalid-parent/mixin-in-function","input":"@function foo () {\r\n  @mixin bar() {}\r\n}","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/invalid-parent/mixin-in-if","input":"@if (true) {\r\n  @mixin foo() {}\r\n}","message":"Mixins may not be declared in control directives."}
+{"spec":"non_conformant/errors/invalid-parent/mixin-in-mixin","input":"@mixin mix() {\r\n  @mixin foo() {}\r\n}\r\nfoo {\r\n  bar: include mix();\r\n}","message":"Mixins may not contain mixin declarations."}
+{"spec":"non_conformant/errors/invalid-parent/mixin-in-while","input":"@while (false) {\r\n  @mixin foo() {}\r\n}","message":"Mixins may not be declared in control directives."}
+{"spec":"non_conformant/errors/invalid-parent/return-in-mixin","input":"@mixin mix() {\r\n  @return 42;\r\n}\r\n\r\nfoo {\r\n  @include mix();\r\n}","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/invalid-parent/return-in-root","input":"@return 42;","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/invalid-parent/return-in-ruleset","input":"ruleset {\r\n  @return 42;\r\n}","message":"This at-rule is not allowed here."}
+{"spec":"non_conformant/errors/unicode/report/after","input":"foo{;öüäöüäöü","message":"expected \"{\"."}
+{"spec":"non_conformant/mixin/content/arguments/error/syntax/arglist/invalid","input":"@mixin mixin {\n  @content;\n}\n\n@include mixin() using ($arg1: ) {}\n","message":"Expected expression."}
+{"spec":"non_conformant/mixin/content/arguments/error/syntax/arglist/missing","input":"@mixin mixin {\n  @content;\n}\n\n@include mixin using {}\n","message":"expected \"(\"."}
+{"spec":"non_conformant/mixin/content/arguments/error/syntax/arglist/missing_parens","input":"@mixin mixin {\n  @content;\n}\n\n@include mixin using $arg1 {}\n","message":"expected \"(\"."}
+{"spec":"non_conformant/mixin/content/arguments/error/syntax/missing_block","input":"@mixin mixin {\n  @content;\n}\n\n@include mixin using ();\n","message":"expected \"{\"."}
+{"spec":"non_conformant/mixin/content/arguments/error/syntax/missing_using","input":"@mixin mixin {\n  @content;\n}\n\n@include mixin() () {}\n","message":"expected \";\"."}
+{"spec":"non_conformant/parser/arglists/can-end-with-comma/error-call-1","input":"// double comma in middle of arglist\n.error {\n  e: double-comma-error($a,,$b);\n}\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/arglists/can-end-with-comma/error-call-2","input":"// double comma at end of arglist\n.error {\n  a: double-comma-error($a,$b,,);\n}\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/arglists/can-end-with-comma/error-call-3","input":"// incorectly terminated\n.error {\n  a: incorrectly-terminated($a,$b,;\n}\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/arglists/can-end-with-comma/error-function-1","input":"// double comma in middle of arglist\n@function double-comma-error($a,,$b) {\n}\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/arglists/can-end-with-comma/error-function-2","input":"// double comma at end of arglist\n@function double-comma-error($a,$b,,) {\n}\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/arglists/can-end-with-comma/error-function-3","input":"// incorectly terminated\n@function missing-paren-error($a,$b, {\n}\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/arglists/can-end-with-comma/error-include-1","input":"// double comma in middle of arglist\n.error {\n  @include double-comma-error($a,,$b);\n}\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/arglists/can-end-with-comma/error-include-2","input":"// double comma at end of arglist\n.error {\n  @include double-comma-error($a,$b,,);\n}\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/arglists/can-end-with-comma/error-include-3","input":"// incorectly terminated\n.error {\n  @include incorrectly-terminated($a,$b,;\n}\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/arglists/can-end-with-comma/error-mixin-1","input":"// double comma in middle of arglist\n@mixin double-comma-error($a,,$b) {\n}\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/arglists/can-end-with-comma/error-mixin-2","input":"// double comma at end of arglist\n@mixin double-comma-error($a,$b,,) {\n}\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/arglists/can-end-with-comma/error-mixin-3","input":"// incorectly terminated\n@mixin missing-paren-error($a,$b, {\n}\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/interpolate/44_selector/colon_twice_todo","input":"test {\n  filter: progid:DXImageTransform.Microsoft.#{Alpha(opacity=20)};\n}\n","message":"expected \"(\"."}
+{"spec":"non_conformant/parser/malformed_expressions/at-debug/incomplete-expression","input":"@debug(\"foo\";\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/malformed_expressions/at-debug/no-argument","input":"@debug;\n","message":"Expected expression."}
+{"spec":"non_conformant/parser/malformed_expressions/at-error/incomplete-expression","input":"@error(\"foo\";\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/malformed_expressions/at-error/no-argument","input":"@error;\n","message":"Expected expression."}
+{"spec":"non_conformant/parser/malformed_expressions/at-warn/incomplete-expression","input":"@warn(\"foo\";\n","message":"expected \")\"."}
+{"spec":"non_conformant/parser/malformed_expressions/at-warn/no-argument","input":"@warn;\n","message":"Expected expression."}
+{"spec":"non_conformant/scss/while_without_condition","input":"@while {\n\n}\n","message":"Expected expression."}
+{"spec":"values/calculation/abs/error/syntax/invalid_arg","input":"a {b: abs($)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/acos/error/syntax/invalid_arg","input":"a {b: acos($)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/asin/error/syntax/invalid_arg","input":"a {b: asin($)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/atan2/error/syntax/invalid_arg","input":"a {b: atan2(1, $)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/calc-size/error/syntax/invalid_arg","input":"a {b: calc-size(auto, $)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/calc/error/syntax/dollar","input":"a {b: calc($)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/calc/error/syntax/double_operator","input":"a {b: calc(1px ** 2px)}\n","message":"Expected expression."}
+{"spec":"values/calculation/calc/error/syntax/hash","input":"a {b: calc(#)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/calc/error/syntax/interpolation/in_function_arg","input":"a {b: calc(c(~#{d}))}\n","message":"expected \")\"."}
+{"spec":"values/calculation/calc/error/syntax/interpolation/line_noise","input":"// Interpolation no longer shifts the parser into a special mode where it allows\n// any interpolated declaration value.\na {b: calc(!{@}#$%^&*#{c}_-[+]=)}\n","message":"expected \")\"."}
+{"spec":"values/calculation/calc/error/syntax/trailing_operator","input":"a {b: calc(1px *)}\n","message":"Expected expression."}
+{"spec":"values/calculation/clamp/error/syntax/invalid_arg","input":"a {b: clamp(1px, $, 2px)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/cos/error/syntax/invalid_arg","input":"a {b: cos($)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/exp/error/syntax/invalid_arg","input":"a {b: exp($)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/hypot/error/syntax/invalid_arg","input":"a {b: hypot(12, $, 14)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/log/error/syntax/invalid_arg","input":"a {b: log($, 10)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/max/error/syntax/invalid_arg","input":"a {b: max($)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/min/error/syntax/invalid_arg","input":"a {b: min($)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/mod/error/syntax/invalid_arg","input":"a {b: mod(10, $)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/pow/error/syntax/invalid_arg","input":"a {b: pow(10, $)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/rem/error/syntax/invalid_arg","input":"a {b: rem(10, $)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/round/error/one_argument/syntax/invalid_arg","input":"a {b: round($)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/sign/error/syntax/invalid_arg","input":"a {b: sign($)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/sin/error/syntax/invalid_arg","input":"a {b: sin($)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/sqrt/error/syntax/invalid_arg","input":"a {b: sqrt($)}\n","message":"Expected identifier."}
+{"spec":"values/calculation/tan/error/syntax/invalid_arg","input":"a {b: tan($)}\n","message":"Expected identifier."}
+{"spec":"values/maps/invalid-key","input":"@use \"sass:meta\";\n\n$id: meta.inspect((a,b:c)...)\n","message":"expected \")\"."}
+{"spec":"values/numbers/error/trailing_dot/digit","input":"a {b: 1.}\n","message":"Expected digit."}
+{"spec":"values/numbers/error/trailing_dot/minus","input":"a {b: -.}\n","message":"Expected digit."}
+{"spec":"values/numbers/error/trailing_dot/minus_digit","input":"a {b: -1.}\n","message":"Expected digit."}
+{"spec":"values/numbers/error/trailing_dot/plus","input":"a {b: +.}\n","message":"Expected digit."}
+{"spec":"values/numbers/error/trailing_dot/plus_digit","input":"a {b: +1.}\n","message":"Expected digit."}
+{"spec":"values/strings/new-line/scss/cr","input":"@mixin a($b) { b: $b }\na {\n  b: 'line1\n      line2';\n}\n","message":"Expected '."}
+{"spec":"values/strings/new-line/scss/ff","input":"@mixin a($b) { b: $b }\na {\n  b: 'line1\fline2';\n\n","message":"Expected '."}
+{"spec":"values/strings/new-line/scss/raw","input":"@mixin a($b) { b: $b }\na {\n  b: 'line1\n      line2';\n}\n","message":"Expected '."}

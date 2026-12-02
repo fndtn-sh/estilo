@@ -1,0 +1,31 @@
+Tailwind throws on a nested @plugin (tailwindcss v4.3.5
+packages/tailwindcss/src/compat/apply-compat-hooks.ts:64) and on any option that is not a
+declaration (apply-compat-hooks.ts:75, "`@plugin` options must be a flat list of declarations."):
+a style rule or an at-rule inside is reported.
+-- input --
+@plugin "@tailwindcss/typography";
+@plugin "daisyui" { themes: light, dark; logs: false; }
+@plugin "x" { a { color: red } }
+@plugin "y" { @media print { a: b } }
+.a { @plugin "z"; }
+@plugin "w" { @apply flex; }
+-- tree --
+at-rule 0..34 name 0..7 "@plugin" prelude "\"@tailwindcss/typography\""
+at-rule 35..90 name 35..42 "@plugin" prelude "\"daisyui\"" block 54..89
+  declaration 55..75 name 55..61 "themes" prelude "light, dark"
+  declaration 76..88 name 76..80 "logs" prelude "false"
+at-rule 91..123 name 91..98 "@plugin" prelude "\"x\"" block 104..122
+  rule 105..121 prelude "a" block 108..120
+    declaration 109..119 name 109..114 "color" prelude "red"
+at-rule 124..161 name 124..131 "@plugin" prelude "\"y\"" block 137..160
+  at-rule 138..159 name 138..144 "@media" prelude "print" block 152..158
+    declaration 153..157 name 153..154 "a" prelude "b"
+rule 162..181 prelude ".a" block 166..180
+  at-rule 167..179 name 167..174 "@plugin" prelude "\"z\""
+at-rule 182..210 name 182..189 "@plugin" prelude "\"w\"" block 195..209
+  at-rule 196..208 name 196..202 "@apply" prelude "flex"
+-- errors --
+misplaced-rule 105..121 "a { color: red }"
+misplaced-at-rule 138..159 "@media print { a: b }"
+misplaced-at-rule 167..179 "@plugin \"z\";"
+misplaced-at-rule 196..208 "@apply flex;"

@@ -1,0 +1,84 @@
+Tailwind throws on an @apply of utilities with a body (tailwindcss v4.3.5
+packages/tailwindcss/src/apply.ts:204-209, "The rule `@apply flex` must not have a body."), where
+the body is what the block holds besides comments, so {} is valid; on one that mixes
+custom-property names with utilities (apply.ts:199, "You cannot use `@apply` with both mixins and
+utilities."); on one of nothing, whose empty part is an unknown utility; and on any @apply at any
+depth inside @keyframes (apply.ts:36, "You cannot use `@apply` inside `@keyframes`."), the
+@keyframes of @theme included, comparing the name as written, so @KEYFRAMES compiles. An @apply of
+custom-property names alone is a CSS mixin (css-mixins-1) and may have a body. Tailwind replaces
+an @apply of utilities with their declarations, so it stands wherever a declaration may, as in
+@page and @font-face, which compile; @plugin is the exception, as its options are only
+declarations (compat/apply-compat-hooks.ts:75). Its parts are split on JavaScript's \s
+(apply.ts:164), which holds U+FEFF but not U+0085: --m U+FEFF flex mixes a custom-property name
+with a utility, and --m U+0085 flex is one custom-property name.
+-- input --
+.a { @apply flex {} }
+.a { @apply --m { color: red } }
+.a { @apply flex { color: red } }
+.a { @apply flex --m; }
+.a { @apply; }
+@apply { color: red }
+@keyframes k { to { @apply flex; } }
+@keyframes j { @apply flex; }
+@keyframes l { to { @media print { @apply flex; } } }
+@theme { @keyframes m { to { @apply flex; } } }
+@KEYFRAMES n { to { @apply flex; } }
+@page { @apply m-0; }
+@font-face { font-family: x; @apply font-bold; }
+@plugin "x" { @apply flex; }
+.a { @apply --m﻿flex; }
+.a { @apply --mflex; }
+-- tree --
+rule 0..21 prelude ".a" block 4..20
+  at-rule 5..19 name 5..11 "@apply" prelude "flex" block 18..18
+rule 22..54 prelude ".a" block 26..53
+  at-rule 27..52 name 27..33 "@apply" prelude "--m" block 39..51
+    declaration 40..50 name 40..45 "color" prelude "red"
+rule 55..88 prelude ".a" block 59..87
+  at-rule 60..86 name 60..66 "@apply" prelude "flex" block 73..85
+    declaration 74..84 name 74..79 "color" prelude "red"
+rule 89..112 prelude ".a" block 93..111
+  at-rule 94..110 name 94..100 "@apply" prelude "flex --m"
+rule 113..127 prelude ".a" block 117..126
+  at-rule 118..125 name 118..124 "@apply"
+at-rule 128..149 name 128..134 "@apply" block 136..148
+  declaration 137..147 name 137..142 "color" prelude "red"
+at-rule 150..186 name 150..160 "@keyframes" prelude "k" block 164..185
+  rule 165..184 prelude "to" block 169..183
+    at-rule 170..182 name 170..176 "@apply" prelude "flex"
+at-rule 187..216 name 187..197 "@keyframes" prelude "j" block 201..215
+  at-rule 202..214 name 202..208 "@apply" prelude "flex"
+at-rule 217..270 name 217..227 "@keyframes" prelude "l" block 231..269
+  rule 232..268 prelude "to" block 236..267
+    at-rule 237..266 name 237..243 "@media" prelude "print" block 251..265
+      at-rule 252..264 name 252..258 "@apply" prelude "flex"
+at-rule 271..318 name 271..277 "@theme" block 279..317
+  at-rule 280..316 name 280..290 "@keyframes" prelude "m" block 294..315
+    rule 295..314 prelude "to" block 299..313
+      at-rule 300..312 name 300..306 "@apply" prelude "flex"
+at-rule 319..355 name 319..329 "@KEYFRAMES" prelude "n" block 333..354
+  rule 334..353 prelude "to" block 338..352
+    at-rule 339..351 name 339..345 "@apply" prelude "flex"
+at-rule 356..377 name 356..361 "@page" block 363..376
+  at-rule 364..375 name 364..370 "@apply" prelude "m-0"
+at-rule 378..426 name 378..388 "@font-face" block 390..425
+  declaration 391..406 name 391..402 "font-family" prelude "x"
+  at-rule 407..424 name 407..413 "@apply" prelude "font-bold"
+at-rule 427..455 name 427..434 "@plugin" prelude "\"x\"" block 440..454
+  at-rule 441..453 name 441..447 "@apply" prelude "flex"
+rule 456..481 prelude ".a" block 460..480
+  at-rule 461..479 name 461..467 "@apply" prelude "--m\ufeffflex"
+rule 482..506 prelude ".a" block 486..505
+  at-rule 487..504 name 487..493 "@apply" prelude "--m\u0085flex"
+-- errors --
+unexpected-block 60..86 "@apply flex { color: red }"
+invalid-rule 94..110 "@apply flex --m;"
+invalid-rule 118..125 "@apply;"
+invalid-rule 128..149 "@apply { color: red }"
+misplaced-at-rule 170..182 "@apply flex;"
+misplaced-at-rule 202..214 "@apply flex;"
+misplaced-at-rule 237..266 "@media print { @apply flex; }"
+misplaced-at-rule 252..264 "@apply flex;"
+misplaced-at-rule 300..312 "@apply flex;"
+misplaced-at-rule 441..453 "@apply flex;"
+invalid-rule 461..479 "@apply --m\ufeffflex;"

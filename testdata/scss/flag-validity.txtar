@@ -1,0 +1,33 @@
+A variable takes !default and !global, case-sensitive, after its value (stylesheet.dart:305-342),
+any other flag being "Invalid flag name."; a ! with whitespace or i after it is !important,
+part of the value (2310-2317, 2705-2714), so $a's value is 1 !important. A property value is an
+expression, so !important may stand anywhere in it and !default or !global ends it before its ;
+(2318-2319, scss.dart:24-29). Dart Sass compiles the first two lines and rejects each later one.
+-- input --
+$a: 1 !important !default !global;
+b { c: d !important e ! IMPORTANT; }
+$f: 1 !Default;
+$g: 1 !default !important;
+$h: 1 ! default;
+$i: !default;
+j { k: l !default; }
+m { n: o !global; }
+-- tree --
+declaration 0..34 name 0..2 "$a" prelude "1 !important" flag 17..25 "!default" flag 26..33 "!global"
+rule 35..71 prelude "b" block 38..70
+  declaration 39..69 name 39..40 "c" prelude "d !important e" flag 57..68 "! IMPORTANT"
+declaration 72..87 name 72..74 "$f" prelude "1" flag 78..86 "!Default"
+declaration 88..114 name 88..90 "$g" prelude "1" flag 94..102 "!default" flag 103..113 "!important"
+declaration 115..131 name 115..117 "$h" prelude "1" flag 121..130 "! default"
+declaration 132..145 name 132..134 "$i" flag 136..144 "!default"
+rule 146..166 prelude "j" block 149..165
+  declaration 150..164 name 150..151 "k" prelude "l" flag 155..163 "!default"
+rule 167..186 prelude "m" block 170..185
+  declaration 171..184 name 171..172 "n" prelude "o" flag 176..183 "!global"
+-- errors --
+invalid-flag 78..86 "!Default"
+invalid-flag 103..113 "!important"
+invalid-expression 123..130 "default"
+invalid-expression 137..144 "default"
+invalid-expression 155..156 "!"
+invalid-expression 176..177 "!"

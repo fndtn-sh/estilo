@@ -1,0 +1,10 @@
+A \ that ends the input escapes U+FFFD without an error (Dart Sass 1.108.2 utils.dart:428-434,
+consumeEscapedCharacter), where CSS Syntax 3 calls it a parse error, so b\ is an identifier.
+Dart Sass accepts this sheet, as it accepts "@a b\".
+-- input without newline --
+@a b;
+$a: b\
+-- tree --
+at-rule 0..5 name 0..2 "@a" prelude "b"
+declaration 6..12 name 6..8 "$a" prelude "b\\"
+-- errors --

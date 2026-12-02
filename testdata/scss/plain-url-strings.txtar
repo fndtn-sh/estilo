@@ -1,0 +1,14 @@
+@use, @forward, @import and @charset read their URL strings with string() and _urlString(), which
+take no interpolation (Dart Sass 1.108.2 stylesheet.dart, _useRule, _forwardRule, importArgument),
+so #{ inside them is plain text. Dart Sass parses every rule here without error.
+-- input --
+@charset "a#{";
+@use "sass:m#{ath";
+@forward "a#{" as b-*;
+@import "a", "b#{";
+-- tree --
+at-rule 0..15 name 0..8 "@charset" prelude "\"a#{\""
+at-rule 16..35 name 16..20 "@use" prelude "\"sass:m#{ath\""
+at-rule 36..58 name 36..44 "@forward" prelude "\"a#{\" as b-*"
+at-rule 59..78 name 59..66 "@import" prelude "\"a\", \"b#{\""
+-- errors --

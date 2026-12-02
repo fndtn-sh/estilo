@@ -1,0 +1,27 @@
+A parameter list is ( $name [: default], … [$rest...] ) with a trailing comma allowed, each name
+once with _ and - the same, and the rest parameter last (stylesheet.dart:1863-1912). Dart Sass
+compiles the first mixin and rejects each later one: a double comma, a parameter after the rest,
+a default after the rest, a duplicate, an empty default and a parameter without $.
+-- input --
+@mixin a($b, $c: (d: e), $f...,) {}
+@mixin g($h,,$i) {}
+@mixin j($k..., $l) {}
+@mixin m($n...: 1) {}
+@mixin o($p-q, $p_q) {}
+@mixin r($s: ) {}
+@mixin t(u) {}
+-- tree --
+at-rule 0..35 name 0..6 "@mixin" prelude "a($b, $c: (d: e), $f...,)" block 34..34
+at-rule 36..55 name 36..42 "@mixin" prelude "g($h,,$i)" block 54..54
+at-rule 56..78 name 56..62 "@mixin" prelude "j($k..., $l)" block 77..77
+at-rule 79..100 name 79..85 "@mixin" prelude "m($n...: 1)" block 99..99
+at-rule 101..124 name 101..107 "@mixin" prelude "o($p-q, $p_q)" block 123..123
+at-rule 125..142 name 125..131 "@mixin" prelude "r($s: )" block 141..141
+at-rule 143..157 name 143..149 "@mixin" prelude "t(u)" block 156..156
+-- errors --
+invalid-prelude 48..49 ","
+invalid-prelude 72..74 "$l"
+invalid-prelude 93..94 ":"
+invalid-prelude 116..120 "$p_q"
+invalid-expression 138..139 ")"
+invalid-prelude 152..153 "u"

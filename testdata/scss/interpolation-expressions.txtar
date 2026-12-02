@@ -1,0 +1,38 @@
+An interpolation holds a SassScript expression and a } (stylesheet.dart:4116-4129) wherever it
+stands: in a selector, a property name, an at-rule name, a custom-property value, a quoted string
+(2957-2959), a url() (3598-3600) and a statement-level /* */ comment (scss.dart:159-194), but
+not in a // comment or a /* */ inside a value. Dart Sass compiles the first three rules and
+rejects each later one.
+-- input --
+#{a}-b { #{c}: "#{d + "e"}" url(f#{g}.png); --h: #{i} {}; }
+// #{j +}
+k { l: m /* #{n +} */; }
+#{o + } {}
+p { q#{r + }: s; }
+@t#{u +};
+v { w: "#{x; y}"; }
+z { --a: #{}; }
+/* #{b */
+-- tree --
+rule 0..59 prelude "#{a}-b" block 8..58
+  declaration 9..43 name 9..13 "#{c}" prelude "\"#{d + \"e\"}\" url(f#{g}.png)"
+  declaration 44..57 name 44..47 "--h" prelude "#{i} {}"
+comment 60..69
+rule 70..94 prelude "k" block 73..93
+  declaration 74..92 name 74..75 "l" prelude "m"
+rule 95..105 prelude "#{o + }" block 104..104
+rule 106..124 prelude "p" block 109..123
+  declaration 110..122 name 110..118 "q#{r + }" prelude "s"
+at-rule 125..134 name 125..133 "@t#{u +}"
+rule 135..154 prelude "v" block 138..153
+  declaration 139..152 name 139..140 "w" prelude "\"#{x; y}\""
+rule 155..170 prelude "z" block 158..169
+  declaration 159..168 name 159..162 "--a" prelude "#{}"
+comment 171..180
+-- errors --
+invalid-expression 101..102 "}"
+invalid-expression 117..118 "}"
+invalid-expression 132..133 "}"
+invalid-expression 146..147 ";"
+invalid-expression 166..167 "}"
+invalid-expression 171..180 "/* #{b */"

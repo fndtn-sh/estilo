@@ -1,0 +1,40 @@
+A @function body holds only variable declarations and @debug, @each, @else, @error, @for,
+@if, @return, @warn and @while, through its control rules too (stylesheet.dart:810-852): a
+declaration or a style rule is "@function rules may not contain …" and any other at-rule is not
+allowed. Dart Sass compiles the first function and rejects each declaration, rule and at-rule of
+the others.
+-- input --
+@function a($b) { $c: 1; d.$e: 2; @if $b { @return 1; } @else { @each $f in $b { @debug $f; } } @return 2; }
+@function g() { h: i; }
+@function j() { @if k { --l: m; } }
+@function n() { o { p: q } }
+@function r() { @include s; }
+@function t() { @media u { } }
+-- tree --
+at-rule 0..108 name 0..9 "@function" prelude "a($b)" block 17..107
+  declaration 18..24 name 18..20 "$c" prelude "1"
+  declaration 25..33 name 25..29 "d.$e" prelude "2"
+  at-rule 34..55 name 34..37 "@if" prelude "$b" block 42..54
+    at-rule 43..53 name 43..50 "@return" prelude "1"
+  at-rule 56..95 name 56..61 "@else" block 63..94
+    at-rule 64..93 name 64..69 "@each" prelude "$f in $b" block 80..92
+      at-rule 81..91 name 81..87 "@debug" prelude "$f"
+  at-rule 96..106 name 96..103 "@return" prelude "2"
+at-rule 109..132 name 109..118 "@function" prelude "g()" block 124..131
+  declaration 125..130 name 125..126 "h" prelude "i"
+at-rule 133..168 name 133..142 "@function" prelude "j()" block 148..167
+  at-rule 149..166 name 149..152 "@if" prelude "k" block 156..165
+    declaration 157..164 name 157..160 "--l" prelude "m"
+at-rule 169..197 name 169..178 "@function" prelude "n()" block 184..196
+  rule 185..195 prelude "o" block 188..194
+    declaration 189..193 name 189..190 "p" prelude "q"
+at-rule 198..227 name 198..207 "@function" prelude "r()" block 213..226
+  at-rule 214..225 name 214..222 "@include" prelude "s"
+at-rule 228..258 name 228..237 "@function" prelude "t()" block 243..257
+  at-rule 244..256 name 244..250 "@media" prelude "u" block 254..255
+-- errors --
+misplaced-declaration 125..130 "h: i;"
+misplaced-declaration 157..164 "--l: m;"
+misplaced-rule 185..195 "o { p: q }"
+misplaced-at-rule 214..225 "@include s;"
+misplaced-at-rule 244..256 "@media u { }"

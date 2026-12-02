@@ -1,0 +1,22 @@
+Parentheses hold nothing, an expression, a comma list with a trailing comma allowed, or a map
+of key: value pairs with a trailing comma allowed (stylesheet.dart:2540-2602); brackets hold any
+expression or nothing (2048-2062, 2438). Dart Sass parses the first variable; it rejects a map
+entry without a colon, a list item after a map pair, a double comma in a map and an unclosed
+bracket.
+-- input --
+$a: () (1,) (b: c, d: (e f),) [] [1, 2,];
+$g: (h: 1, i);
+$j: (k, l: m);
+$n: (o: 1,, p: 2);
+$q: [1 2;
+-- tree --
+declaration 0..41 name 0..2 "$a" prelude "() (1,) (b: c, d: (e f),) [] [1, 2,]"
+declaration 42..56 name 42..44 "$g" prelude "(h: 1, i)"
+declaration 57..71 name 57..59 "$j" prelude "(k, l: m)"
+declaration 72..90 name 72..74 "$n" prelude "(o: 1,, p: 2)"
+declaration 91..100 name 91..93 "$q" prelude "[1 2;"
+-- errors --
+invalid-expression 54..55 ")"
+invalid-expression 66..67 ":"
+invalid-expression 82..83 ","
+unclosed-block 95..96 "["

@@ -1,0 +1,26 @@
+The conditional group rules, the descriptor rules and @keyframes are
+defined with a {} block (css-conditional-3, @media and @supports; css-fonts-4, @font-face;
+css-animations-1, @keyframes), so one that a ; ends is invalid. An invalid @media takes no part
+in ordering: the @import after it is still valid. @layer and @property also have a statement form
+(css-cascade-5, the @layer statement at-rule; css-properties-values-api-1, the @property rule).
+-- input --
+@media screen;
+@import "a.css";
+@supports (display: grid);
+@font-face;
+@keyframes spin;
+@layer base;
+@property --x <integer>: 0;
+-- tree --
+at-rule 0..14 name 0..6 "@media" prelude "screen"
+at-rule 15..31 name 15..22 "@import" prelude "\"a.css\""
+at-rule 32..58 name 32..41 "@supports" prelude "(display: grid)"
+at-rule 59..70 name 59..69 "@font-face"
+at-rule 71..87 name 71..81 "@keyframes" prelude "spin"
+at-rule 88..100 name 88..94 "@layer" prelude "base"
+at-rule 101..128 name 101..110 "@property" prelude "--x <integer>: 0"
+-- errors --
+missing-block 0..14 "@media screen;"
+missing-block 32..58 "@supports (display: grid);"
+missing-block 59..70 "@font-face;"
+missing-block 71..87 "@keyframes spin;"

@@ -1,0 +1,10 @@
+A # that no { follows starts a property hack as *, . and : do, whitespace and comments after it
+included (Dart Sass 1.108.2 stylesheet.dart:433-438, 4980-4984), so # b: c is a declaration
+whose name is "# b". Dart Sass compiles this to "a { # b: c; #/**/d: e; }".
+-- input --
+a { # b: c; #/**/d: e }
+-- tree --
+rule 0..23 prelude "a" block 3..22
+  declaration 4..11 name 4..7 "# b" prelude "c"
+  declaration 12..21 name 12..18 "#/**/d" prelude "e"
+-- errors --

@@ -1,0 +1,15 @@
+A declaration that fails is read again as a qualified rule, and one that stops at a ;, at the
+} of its block or at the end of the source is dropped (CSS Syntax 3, consume a block's contents
+and consume a qualified rule). Each drop is reported: as invalid-declaration when the text starts
+with an ident, and as invalid-rule otherwise. The rest of the block survives, and stray ;s are
+skipped silently.
+-- input --
+a { color red; b: c; ; .d; e+: f; g }
+-- tree --
+rule 0..37 prelude "a" block 3..36
+  declaration 15..20 name 15..16 "b" prelude "c"
+-- errors --
+invalid-declaration 4..13 "color red"
+invalid-rule 23..25 ".d"
+invalid-declaration 27..32 "e+: f"
+invalid-declaration 34..35 "g"

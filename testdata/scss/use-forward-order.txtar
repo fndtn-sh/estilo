@@ -1,0 +1,38 @@
+@use and @forward stand only at the top level (stylesheet.dart:756-759, 778-781, through
+_disallowedAtRule, 1852-1860) and before every rule but @charset, @forward, @use, variable
+declarations and comments, which leave _isUseAllowed set (stylesheet.dart:46-48, 732-737,
+1149-1151, 1686-1688; scss.dart:111-112). Dart Sass compiles the first five lines with the
+modules in place; it rejects each later @use and @forward, after an @import, an unknown
+at-rule, a style rule and inside a style rule.
+-- input --
+@charset "utf-8";
+// a
+$b: 1;
+@use "sass:math";
+@forward "c";
+@import "d";
+@use "sass:color";
+@e;
+@forward "f";
+g {}
+@use "sass:list";
+h { @use "sass:map"; }
+-- tree --
+at-rule 0..17 name 0..8 "@charset" prelude "\"utf-8\""
+comment 18..22
+declaration 23..29 name 23..25 "$b" prelude "1"
+at-rule 30..47 name 30..34 "@use" prelude "\"sass:math\""
+at-rule 48..61 name 48..56 "@forward" prelude "\"c\""
+at-rule 62..74 name 62..69 "@import" prelude "\"d\""
+at-rule 75..93 name 75..79 "@use" prelude "\"sass:color\""
+at-rule 94..97 name 94..96 "@e"
+at-rule 98..111 name 98..106 "@forward" prelude "\"f\""
+rule 112..116 prelude "g" block 115..115
+at-rule 117..134 name 117..121 "@use" prelude "\"sass:list\""
+rule 135..157 prelude "h" block 138..156
+  at-rule 139..155 name 139..143 "@use" prelude "\"sass:map\""
+-- errors --
+misplaced-at-rule 75..93 "@use \"sass:color\";"
+misplaced-at-rule 98..111 "@forward \"f\";"
+misplaced-at-rule 117..134 "@use \"sass:list\";"
+misplaced-at-rule 139..155 "@use \"sass:map\";"

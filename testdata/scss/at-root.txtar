@@ -1,0 +1,29 @@
+@at-root holds a block, a (query) of SassScript before a block, or a style rule
+(stylesheet.dart:865-907). The children of @at-root without a selector are statements of the
+context around it, so its declarations stand only where a style rule, a mixin, a content block or
+an unknown at-rule allows them (262-264). Dart Sass compiles the first three lines and rejects
+each later one.
+-- input --
+a { @at-root (without: media) { b: c } }
+@at-root d { e: f }
+@mixin g { @at-root { h: i } }
+@at-root { j: k }
+@at-root (with: #{1 + }) {}
+@at-root (l) m {}
+-- tree --
+rule 0..40 prelude "a" block 3..39
+  at-rule 4..38 name 4..12 "@at-root" prelude "(without: media)" block 31..37
+    declaration 32..36 name 32..33 "b" prelude "c"
+at-rule 41..60 name 41..49 "@at-root" prelude "d" block 53..59
+  declaration 54..58 name 54..55 "e" prelude "f"
+at-rule 61..91 name 61..67 "@mixin" prelude "g" block 71..90
+  at-rule 72..89 name 72..80 "@at-root" block 82..88
+    declaration 83..87 name 83..84 "h" prelude "i"
+at-rule 92..109 name 92..100 "@at-root" block 102..108
+  declaration 103..107 name 103..104 "j" prelude "k"
+at-rule 110..137 name 110..118 "@at-root" prelude "(with: #{1 + })" block 136..136
+at-rule 138..155 name 138..146 "@at-root" prelude "(l) m" block 154..154
+-- errors --
+misplaced-declaration 103..107 "j: k"
+invalid-expression 132..133 "}"
+invalid-prelude 151..152 "m"

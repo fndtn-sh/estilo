@@ -1,0 +1,32 @@
+Tailwind throws on a @source or @config with a body or nested in another node (tailwindcss
+v4.3.5 packages/tailwindcss/src/index.ts:259-260; compat/apply-compat-hooks.ts:131-132). It
+checks node.nodes.length after its parser drops the comments, so an empty {} and a block of
+comments compile, as "@source \"./a\" {/**/}" and "@config \"./a\" {}" do.
+-- input --
+@source "../components";
+@source not inline("flex");
+@config "./tailwind.config.js";
+@source "../pages" { color: red }
+@config "./other.js" { @media print {} }
+@source "../empty" {}
+@config "./comments.js" { /* x */ }
+.a { @source "../x"; @config "./x.js"; }
+-- tree --
+at-rule 0..24 name 0..7 "@source" prelude "\"../components\""
+at-rule 25..52 name 25..32 "@source" prelude "not inline(\"flex\")"
+at-rule 53..84 name 53..60 "@config" prelude "\"./tailwind.config.js\""
+at-rule 85..118 name 85..92 "@source" prelude "\"../pages\"" block 105..117
+  declaration 106..116 name 106..111 "color" prelude "red"
+at-rule 119..159 name 119..126 "@config" prelude "\"./other.js\"" block 141..158
+  at-rule 142..157 name 142..148 "@media" prelude "print" block 156..156
+at-rule 160..181 name 160..167 "@source" prelude "\"../empty\"" block 180..180
+at-rule 182..217 name 182..189 "@config" prelude "\"./comments.js\"" block 207..216
+  comment 208..215
+rule 218..258 prelude ".a" block 222..257
+  at-rule 223..238 name 223..230 "@source" prelude "\"../x\""
+  at-rule 239..256 name 239..246 "@config" prelude "\"./x.js\""
+-- errors --
+unexpected-block 85..118 "@source \"../pages\" { color: red }"
+unexpected-block 119..159 "@config \"./other.js\" { @media print {} }"
+misplaced-at-rule 223..238 "@source \"../x\";"
+misplaced-at-rule 239..256 "@config \"./x.js\";"

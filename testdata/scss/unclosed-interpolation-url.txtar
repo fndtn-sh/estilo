@@ -1,0 +1,13 @@
+An unquoted url( whose interpolation the source ends inside is no raw URL, so Dart Sass 1.108.2
+reads it as a call (stylesheet.dart:3557-3642) and reports expected "}" at the end; estilo reads
+url( as a function token and reports the interpolation and the brackets that stay open.
+-- input --
+a { b: url(c#{d)
+-- tree --
+rule 0..16 prelude "a" block 3..16
+  declaration 4..16 name 4..5 "b" prelude "url(c#{d)"
+-- errors --
+unclosed-block 2..3 "{"
+unclosed-block 7..11 "url("
+unclosed-interpolation 12..14 "#{"
+unmatched-bracket 15..16 ")"

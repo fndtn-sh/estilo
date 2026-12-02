@@ -1,0 +1,19 @@
+@import, @namespace and @custom-media are statements that a ; ends (css-cascade-5, importing
+style sheets; css-namespaces-3, syntax; mediaqueries-5, @custom-media), so one with a block is
+invalid. An invalid rule takes no part in ordering, as browsers drop it before checking the next
+rule's place: the @import after the invalid @import is valid.
+-- input --
+@import "a.css" { color: red }
+@import "b.css";
+@namespace svg url(http://www.w3.org/2000/svg) {}
+@custom-media --narrow (width < 30em) {}
+-- tree --
+at-rule 0..30 name 0..7 "@import" prelude "\"a.css\"" block 17..29
+  declaration 18..28 name 18..23 "color" prelude "red"
+at-rule 31..47 name 31..38 "@import" prelude "\"b.css\""
+at-rule 48..97 name 48..58 "@namespace" prelude "svg url(http://www.w3.org/2000/svg)" block 96..96
+at-rule 98..138 name 98..111 "@custom-media" prelude "--narrow (width < 30em)" block 137..137
+-- errors --
+unexpected-block 0..30 "@import \"a.css\" { color: red }"
+unexpected-block 48..97 "@namespace svg url(http://www.w3.org/2000/svg) {}"
+unexpected-block 98..138 "@custom-media --narrow (width < 30em) {}"

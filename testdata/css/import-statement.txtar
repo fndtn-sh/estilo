@@ -1,0 +1,7 @@
+An at-rule that a ; ends has a prelude and no block (CSS Syntax 3, consume an at-rule); its name
+is the at-keyword with the @.
+-- input --
+@import "a.css";
+-- tree --
+at-rule 0..16 name 0..7 "@import" prelude "\"a.css\""
+-- errors --

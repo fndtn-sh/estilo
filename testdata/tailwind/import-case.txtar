@@ -1,0 +1,15 @@
+Tailwind matches at-rule names case-sensitively (tailwindcss v4.3.5
+packages/tailwindcss/src/at-import.ts:27, node.name === '@import'): @IMPORT is not inlined but
+emitted as CSS, where it is the CSS @import and must lead the sheet (css-cascade-5, importing
+style sheets). Likewise @UTILITY is no Tailwind utility and may stand anywhere.
+-- input --
+a { color: red; @UTILITY x { color: blue } }
+@IMPORT "a.css";
+-- tree --
+rule 0..44 prelude "a" block 3..43
+  declaration 4..15 name 4..9 "color" prelude "red"
+  at-rule 16..42 name 16..24 "@UTILITY" prelude "x" block 28..41
+    declaration 29..40 name 29..34 "color" prelude "blue"
+at-rule 45..61 name 45..52 "@IMPORT" prelude "\"a.css\""
+-- errors --
+misplaced-at-rule 45..61 "@IMPORT \"a.css\";"

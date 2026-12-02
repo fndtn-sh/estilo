@@ -1,0 +1,9 @@
+A property name is compared after its escapes are decoded (CSS Syntax 3, consume a declaration:
+the name is the ident's value), so \2d-x is the custom property --x, whose value may hold a {}
+block among other values.
+-- input --
+a { \2d-x: {a} b }
+-- tree --
+rule 0..18 prelude "a" block 3..17
+  declaration 4..16 name 4..9 "\\2d-x" prelude "{a} b"
+-- errors --

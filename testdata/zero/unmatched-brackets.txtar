@@ -1,0 +1,19 @@
+A ), ] or } that closes nothing is kept where the ED keeps it: in the value or prelude it stands
+in (consume a component value), and at the top level a } joins the prelude of the next rule
+(consume a qualified rule). estilo reports each one, which the ED does not: Dart Sass rejects all
+three (sass 1.108.2, "expected \";\"." and "unmatched \"}\"."), and Tailwind 4.3.5 rejects a ) or
+} ("Missing opening (") but accepts a ], as in .a { b: c] }. Reporting the ] in every dialect is
+deliberately stricter than Tailwind, so that no error means the ED, Tailwind
+and Sass all accept the sheet. Inside a ( block only ) closes, so a } there is unmatched too.
+-- input --
+a { b: c) ]; d: (e } f) } } g { }
+-- tree --
+rule 0..25 prelude "a" block 3..24
+  declaration 4..12 name 4..5 "b" prelude "c) ]"
+  declaration 13..23 name 13..14 "d" prelude "(e } f)"
+rule 26..33 prelude "} g" block 31..32
+-- errors --
+unmatched-bracket 8..9 ")"
+unmatched-bracket 10..11 "]"
+unmatched-bracket 19..20 "}"
+unmatched-bracket 26..27 "}"

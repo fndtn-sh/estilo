@@ -1,0 +1,15 @@
+Text in a block is first read as a declaration; when that fails it is read again as a qualified
+rule (CSS Syntax 3, consume a block's contents). a:hover { … } starts like a declaration, but a
+value holding a {} block after other values is never valid for a property other than a custom
+property (consume a declaration), so it is a nested rule, as is the rule after an ident and a
+space.
+-- input --
+a { a:hover { color: red } b c { d: e } f: g }
+-- tree --
+rule 0..46 prelude "a" block 3..45
+  rule 4..26 prelude "a:hover" block 13..25
+    declaration 14..24 name 14..19 "color" prelude "red"
+  rule 27..39 prelude "b c" block 32..38
+    declaration 33..37 name 33..34 "d" prelude "e"
+  declaration 40..44 name 40..41 "f" prelude "g"
+-- errors --

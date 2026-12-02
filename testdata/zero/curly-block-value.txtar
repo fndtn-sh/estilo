@@ -1,0 +1,15 @@
+A {} block can be the entire value of a property, and a custom property accepts any value, {}
+blocks included (CSS Syntax 3, consume a declaration); both stay tokens in the value, with no
+Block. For another property a {} block beside other values makes the declaration invalid, so the
+text is read again as a qualified rule: bar: becomes a rule with an empty block, and baz then
+fails as a declaration and as a rule (consume a qualified rule stops at the ;), which is reported.
+-- input --
+a { foo: {a: b}; --x: {a} b; c: {} !important; bar: {} baz; }
+-- tree --
+rule 0..61 prelude "a" block 3..60
+  declaration 4..16 name 4..7 "foo" prelude "{a: b}"
+  declaration 17..28 name 17..20 "--x" prelude "{a} b"
+  declaration 29..46 name 29..30 "c" prelude "{}" flag 35..45 "!important"
+  rule 47..54 prelude "bar:" block 53..53
+-- errors --
+invalid-declaration 55..58 "baz"

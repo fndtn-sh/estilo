@@ -1,0 +1,27 @@
+@forward takes a quoted URL, an optional as with a prefix ending in * (stylesheet.dart:1125-1130),
+an optional show or hide list of names and variables (1136-1142, 1186-1202) and an optional with
+list whose values may be !default (1144, 1753-1760). Dart Sass compiles the first two lines with
+the modules in place and rejects each later one: a prefix without *, show after hide, an empty
+show list, an invalid flag and with before show.
+-- input --
+@forward "a" as b-* show c, $d with ($e: 1 !default, $f: 2);
+@forward "g" hide h-i;
+@forward "j" as k;
+@forward "l" hide m show n;
+@forward "o" show;
+@forward "p" with ($q: 1 !global);
+@forward "r" with ($s: 1) show t;
+-- tree --
+at-rule 0..60 name 0..8 "@forward" prelude "\"a\" as b-* show c, $d with ($e: 1 !default, $f: 2)"
+at-rule 61..83 name 61..69 "@forward" prelude "\"g\" hide h-i"
+at-rule 84..102 name 84..92 "@forward" prelude "\"j\" as k"
+at-rule 103..130 name 103..111 "@forward" prelude "\"l\" hide m show n"
+at-rule 131..149 name 131..139 "@forward" prelude "\"o\" show"
+at-rule 150..184 name 150..158 "@forward" prelude "\"p\" with ($q: 1 !global)"
+at-rule 185..218 name 185..193 "@forward" prelude "\"r\" with ($s: 1) show t"
+-- errors --
+invalid-prelude 100..101 "k"
+invalid-prelude 123..127 "show"
+invalid-prelude 144..148 "show"
+invalid-flag 175..182 "!global"
+invalid-prelude 211..215 "show"

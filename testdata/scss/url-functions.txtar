@@ -1,0 +1,25 @@
+A url( whose contents are not a raw URL, or hold a $, is a call whose arguments are SassScript
+(Dart Sass 1.108.2 stylesheet.dart:3557-3642, 3645-3657), so it is a function token; url-prefix(
+and a vendor-prefixed url( read raw as url( does (stylesheet.dart:3531-3535, 3727-3745), keeping
+their //. Dart Sass compiles this to "d: url(\"c\"); e: url(f g); h: url(\"ic\");
+j: url(http://k.l//m)" and "@-moz-document url-prefix(http://n.o//p) { q { r: s } }".
+-- input --
+$b: "c";
+a {
+  d: url($b);
+  e: url(f g);
+  h: url("i" + $b);
+  j: -webkit-url(http://k.l//m);
+}
+@-moz-document url-prefix(http://n.o//p) { q { r: s } }
+-- tree --
+declaration 0..8 name 0..2 "$b" prelude "\"c\""
+rule 9..96 prelude "a" block 12..95
+  declaration 15..26 name 15..16 "d" prelude "url($b)"
+  declaration 29..41 name 29..30 "e" prelude "url(f g)"
+  declaration 44..61 name 44..45 "h" prelude "url(\"i\" + $b)"
+  declaration 64..94 name 64..65 "j" prelude "-webkit-url(http://k.l//m)"
+at-rule 97..152 name 97..111 "@-moz-document" prelude "url-prefix(http://n.o//p)" block 139..151
+  rule 140..150 prelude "q" block 143..149
+    declaration 144..148 name 144..145 "r" prelude "s"
+-- errors --

@@ -1,0 +1,36 @@
+A namespace is a plain identifier and a dot before a $variable or a function call
+(stylesheet.dart:3098-3106, 3402-3415), whose member must be public (5048-5064). The namespace of a
+variable declaration takes no !global (320-324) and no private member (290). Dart Sass compiles
+the first rule with the modules in place and rejects each later line.
+-- input --
+a { b: c.$d c.e() f.g(1); }
+h { i: j.k; }
+l { m: n.$_o; }
+p { q: r._s(); }
+t { u: #{v}.w(); }
+x { y: z.; }
+a.$b: 1 !global;
+c.$_d: 1;
+-- tree --
+rule 0..27 prelude "a" block 3..26
+  declaration 4..25 name 4..5 "b" prelude "c.$d c.e() f.g(1)"
+rule 28..41 prelude "h" block 31..40
+  declaration 32..39 name 32..33 "i" prelude "j.k"
+rule 42..57 prelude "l" block 45..56
+  declaration 46..55 name 46..47 "m" prelude "n.$_o"
+rule 58..74 prelude "p" block 61..73
+  declaration 62..72 name 62..63 "q" prelude "r._s()"
+rule 75..93 prelude "t" block 78..92
+  declaration 79..91 name 79..80 "u" prelude "#{v}.w()"
+rule 94..106 prelude "x" block 97..105
+  declaration 98..104 name 98..99 "y" prelude "z."
+declaration 107..123 name 107..111 "a.$b" prelude "1" flag 115..122 "!global"
+declaration 124..133 name 124..129 "c.$_d" prelude "1"
+-- errors --
+invalid-expression 37..38 "k"
+invalid-expression 51..54 "$_o"
+invalid-expression 67..69 "_s"
+invalid-expression 86..87 "."
+invalid-expression 102..103 "."
+invalid-flag 115..122 "!global"
+invalid-expression 124..129 "c.$_d"

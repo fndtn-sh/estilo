@@ -1,0 +1,58 @@
+Tailwind throws on anything directly in @theme but custom properties, comments and @keyframes
+(tailwindcss v4.3.5 packages/tailwindcss/src/index.ts:566-587, "`@theme` blocks must only contain
+custom properties or `@keyframes`."), comparing names as written (child.name === '@keyframes',
+child.property.startsWith('--')): a style rule, @media, a property that is not custom, the escaped
+\2d-x and @KEYFRAMES are each reported. @keyframes keeps the CSS rules (css-animations-1), so its
+keyframe blocks are valid. Tailwind moves the @keyframes of @theme to the top level
+(index.ts:568-572), so one stands in @theme inside a style rule, where a browser would drop it, as
+".a { @theme { @keyframes k { to { color: red } } } }" compiles. Anywhere else in a style rule
+@keyframes keeps its CSS rule and is reported, deliberately stricter than Tailwind, which emits ".a
+{ @keyframes k { to { color: red } } }" as written: css-nesting-1 nests in a style rule only an
+at-rule whose body holds style rules, which the body of @keyframes does not, so a browser drops it.
+-- input --
+@theme default {
+  --color-red-500: oklch(63.7% 0.237 25.331);
+  --*: initial;
+  /* comment */
+  @keyframes spin { to { transform: rotate(360deg) } }
+}
+@theme { .a { color: red } }
+@theme { color: red; @media print { --a: b } \2d-x: red; @KEYFRAMES k { to { color: red } } }
+.a { @media print { @theme { @keyframes j { to { color: red } } } } }
+.a { @keyframes i { to { color: red } } }
+-- tree --
+at-rule 0..151 name 0..6 "@theme" prelude "default" block 16..150
+  declaration 19..62 name 19..34 "--color-red-500" prelude "oklch(63.7% 0.237 25.331)"
+  declaration 65..78 name 65..68 "--*" prelude "initial"
+  comment 81..94
+  at-rule 97..149 name 97..107 "@keyframes" prelude "spin" block 114..148
+    rule 115..147 prelude "to" block 119..146
+      declaration 120..145 name 120..129 "transform" prelude "rotate(360deg)"
+at-rule 152..180 name 152..158 "@theme" block 160..179
+  rule 161..178 prelude ".a" block 165..177
+    declaration 166..176 name 166..171 "color" prelude "red"
+at-rule 181..274 name 181..187 "@theme" block 189..273
+  declaration 190..201 name 190..195 "color" prelude "red"
+  at-rule 202..225 name 202..208 "@media" prelude "print" block 216..224
+    declaration 217..223 name 217..220 "--a" prelude "b"
+  declaration 226..237 name 226..231 "\\2d-x" prelude "red"
+  at-rule 238..272 name 238..248 "@KEYFRAMES" prelude "k" block 252..271
+    rule 253..270 prelude "to" block 257..269
+      declaration 258..268 name 258..263 "color" prelude "red"
+rule 275..344 prelude ".a" block 279..343
+  at-rule 280..342 name 280..286 "@media" prelude "print" block 294..341
+    at-rule 295..340 name 295..301 "@theme" block 303..339
+      at-rule 304..338 name 304..314 "@keyframes" prelude "j" block 318..337
+        rule 319..336 prelude "to" block 323..335
+          declaration 324..334 name 324..329 "color" prelude "red"
+rule 345..386 prelude ".a" block 349..385
+  at-rule 350..384 name 350..360 "@keyframes" prelude "i" block 364..383
+    rule 365..382 prelude "to" block 369..381
+      declaration 370..380 name 370..375 "color" prelude "red"
+-- errors --
+misplaced-rule 161..178 ".a { color: red }"
+misplaced-declaration 190..201 "color: red;"
+misplaced-at-rule 202..225 "@media print { --a: b }"
+misplaced-declaration 226..237 "\\2d-x: red;"
+misplaced-at-rule 238..272 "@KEYFRAMES k { to { color: red } }"
+misplaced-at-rule 350..384 "@keyframes i { to { color: red } }"

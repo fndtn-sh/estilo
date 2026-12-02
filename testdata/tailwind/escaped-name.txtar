@@ -1,0 +1,13 @@
+Tailwind compares at-rule names as written, escapes undecoded (tailwindcss v4.3.5
+packages/tailwindcss/src/index.ts:224, node.name === '@utility'), so @\75tility is no @utility:
+Tailwind compiles it as a generic at-rule, nested or not, and estilo reports nothing.
+-- input --
+@\75tility x { color: red }
+.a { @\75tility b { color: red } }
+-- tree --
+at-rule 0..27 name 0..10 "@\\75tility" prelude "x" block 14..26
+  declaration 15..25 name 15..20 "color" prelude "red"
+rule 28..62 prelude ".a" block 32..61
+  at-rule 33..60 name 33..43 "@\\75tility" prelude "b" block 47..59
+    declaration 48..58 name 48..53 "color" prelude "red"
+-- errors --

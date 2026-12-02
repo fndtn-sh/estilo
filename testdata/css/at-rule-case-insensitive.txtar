@@ -1,0 +1,19 @@
+At-rule names match ASCII case-insensitively (CSS Syntax 3: an at-rule's name is compared as an
+ident; css-cascade-5's @import is the same rule as @IMPORT), after escapes are decoded:
+@IMPORT and @\69mport after a style rule are both a misplaced @import, and @MEDIA without a block
+is missing one.
+-- input --
+a { color: red }
+@IMPORT "a.css";
+@\69mport "b.css";
+@MEDIA screen;
+-- tree --
+rule 0..16 prelude "a" block 3..15
+  declaration 4..14 name 4..9 "color" prelude "red"
+at-rule 17..33 name 17..24 "@IMPORT" prelude "\"a.css\""
+at-rule 34..52 name 34..43 "@\\69mport" prelude "\"b.css\""
+at-rule 53..67 name 53..59 "@MEDIA" prelude "screen"
+-- errors --
+misplaced-at-rule 17..33 "@IMPORT \"a.css\";"
+misplaced-at-rule 34..52 "@\\69mport \"b.css\";"
+missing-block 53..67 "@MEDIA screen;"

@@ -1,0 +1,13 @@
+A vendor-prefixed url( is read raw when its name, with its escapes decoded once and lowercased,
+loses its prefix to url (Dart Sass 1.108.2 stylesheet.dart:3093, 3429-3430, 3531-3535), so
+-webkit-\75rl( is url( and -webkit-\5c 75rl(, whose name decodes to -webkit-\75rl, is a call
+whose arguments are SassScript. Dart Sass compiles "a{b:-webkit-\75rl(a;b)}" and rejects
+"a{b:-webkit-\5c 75rl(a;b)}" with "expected \")\".".
+-- input --
+a { b: -webkit-\75rl(a;b); c: -webkit-\5c 75rl(a;b) }
+-- tree --
+rule 0..53 prelude "a" block 3..52
+  declaration 4..26 name 4..5 "b" prelude "-webkit-\\75rl(a;b)"
+  declaration 27..51 name 27..28 "c" prelude "-webkit-\\5c 75rl(a;b)"
+-- errors --
+invalid-expression 48..49 ";"

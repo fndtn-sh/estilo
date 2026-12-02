@@ -1,0 +1,69 @@
+Inside a style rule, an at-rule is valid only when its body holds style rules or its spec allows
+it there (css-nesting-1, nesting other at-rules: the conditional group rules, @layer and @scope;
+css-transitions-2, @starting-style; css-conditional-5, @supports-condition is a conditional group
+rule). @font-face, @keyframes, @property, @counter-style, @page, @font-feature-values and
+@custom-media hold no style rule, so each is reported inside one, at any depth.
+-- input --
+.a {
+  @media print { color: red }
+  @supports (display: grid) { color: red }
+  @container (width > 1px) { color: red }
+  @layer x;
+  @layer y { color: red }
+  @scope (.b) { color: red }
+  @starting-style { color: red }
+  @supports-condition --x { & {} }
+  @font-face { font-family: x }
+  @keyframes spin { to { opacity: 0 } }
+  @property --x { syntax: "*"; inherits: false }
+  @counter-style x { system: cyclic }
+  @page { margin: 0 }
+  @font-feature-values x { @swash { fancy: 1 } }
+  @custom-media --narrow (width < 30em);
+  @media print { @font-face { font-family: y } }
+}
+-- tree --
+rule 0..576 prelude ".a" block 4..575
+  at-rule 7..34 name 7..13 "@media" prelude "print" block 21..33
+    declaration 22..32 name 22..27 "color" prelude "red"
+  at-rule 37..77 name 37..46 "@supports" prelude "(display: grid)" block 64..76
+    declaration 65..75 name 65..70 "color" prelude "red"
+  at-rule 80..119 name 80..90 "@container" prelude "(width > 1px)" block 106..118
+    declaration 107..117 name 107..112 "color" prelude "red"
+  at-rule 122..131 name 122..128 "@layer" prelude "x"
+  at-rule 134..157 name 134..140 "@layer" prelude "y" block 144..156
+    declaration 145..155 name 145..150 "color" prelude "red"
+  at-rule 160..186 name 160..166 "@scope" prelude "(.b)" block 173..185
+    declaration 174..184 name 174..179 "color" prelude "red"
+  at-rule 189..219 name 189..204 "@starting-style" block 206..218
+    declaration 207..217 name 207..212 "color" prelude "red"
+  at-rule 222..254 name 222..241 "@supports-condition" prelude "--x" block 247..253
+    rule 248..252 prelude "&" block 251..251
+  at-rule 257..286 name 257..267 "@font-face" block 269..285
+    declaration 270..284 name 270..281 "font-family" prelude "x"
+  at-rule 289..326 name 289..299 "@keyframes" prelude "spin" block 306..325
+    rule 307..324 prelude "to" block 311..323
+      declaration 312..322 name 312..319 "opacity" prelude "0"
+  at-rule 329..375 name 329..338 "@property" prelude "--x" block 344..374
+    declaration 345..357 name 345..351 "syntax" prelude "\"*\""
+    declaration 358..373 name 358..366 "inherits" prelude "false"
+  at-rule 378..413 name 378..392 "@counter-style" prelude "x" block 396..412
+    declaration 397..411 name 397..403 "system" prelude "cyclic"
+  at-rule 416..435 name 416..421 "@page" block 423..434
+    declaration 424..433 name 424..430 "margin" prelude "0"
+  at-rule 438..484 name 438..458 "@font-feature-values" prelude "x" block 462..483
+    at-rule 463..482 name 463..469 "@swash" block 471..481
+      declaration 472..480 name 472..477 "fancy" prelude "1"
+  at-rule 487..525 name 487..500 "@custom-media" prelude "--narrow (width < 30em)"
+  at-rule 528..574 name 528..534 "@media" prelude "print" block 542..573
+    at-rule 543..572 name 543..553 "@font-face" block 555..571
+      declaration 556..570 name 556..567 "font-family" prelude "y"
+-- errors --
+misplaced-at-rule 257..286 "@font-face { font-family: x }"
+misplaced-at-rule 289..326 "@keyframes spin { to { opacity: 0 } }"
+misplaced-at-rule 329..375 "@property --x { syntax: \"*\"; inherits: false }"
+misplaced-at-rule 378..413 "@counter-style x { system: cyclic }"
+misplaced-at-rule 416..435 "@page { margin: 0 }"
+misplaced-at-rule 438..484 "@font-feature-values x { @swash { fancy: 1 } }"
+misplaced-at-rule 487..525 "@custom-media --narrow (width < 30em);"
+misplaced-at-rule 543..572 "@font-face { font-family: y }"

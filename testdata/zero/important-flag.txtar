@@ -1,0 +1,15 @@
+The last two tokens of a value that are not whitespace or comments, a ! delim and an ident that
+matches important ASCII case-insensitively, are the important flag (CSS Syntax 3, consume a
+declaration); whitespace and comments may stand between and around them, and escapes are decoded
+before matching. They leave the value, which is trimmed again. A ! that is not followed by the
+ident as the last thing of the value stays in the value, and so does !important inside a block.
+-- input --
+a { b: c ! /**/ IMPORTANT ; d: e !important!; f: g !imp\ortant; h: (!important); i: !important }
+-- tree --
+rule 0..96 prelude "a" block 3..95
+  declaration 4..27 name 4..5 "b" prelude "c" flag 9..25 "! /**/ IMPORTANT"
+  declaration 28..45 name 28..29 "d" prelude "e !important!"
+  declaration 46..63 name 46..47 "f" prelude "g" flag 51..62 "!imp\\ortant"
+  declaration 64..80 name 64..65 "h" prelude "(!important)"
+  declaration 81..94 name 81..82 "i" flag 84..94 "!important"
+-- errors --

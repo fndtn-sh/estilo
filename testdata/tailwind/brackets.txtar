@@ -1,0 +1,20 @@
+Tailwind 4.3.5 accepts a ] that closes nothing and a [ left open outside custom-property values,
+as its parser pairs only {} and () there (".a { b: c] }", ".a { b: [c; }" and ".a[x { b: c }"
+compile); inside a custom-property value it pairs [] too, rejecting ".a { --x: [a; }" ("Missing
+closing }") but accepting a ) or ] that closes nothing ("--x: a);" compiles). CSS Syntax 3 keeps
+them in the value or prelude and Dart Sass rejects them. estilo reports them in every dialect, which is
+deliberately stricter than Tailwind, so that no error means the ED, Tailwind
+and Sass all accept the sheet.
+-- input --
+.a { b: c] }
+.b { c: [d; }
+-- tree --
+rule 0..12 prelude ".a" block 4..11
+  declaration 5..10 name 5..6 "b" prelude "c]"
+rule 13..26 prelude ".b" block 17..26
+  declaration 18..26 name 18..19 "c" prelude "[d; }"
+-- errors --
+unmatched-bracket 9..10 "]"
+unclosed-block 16..17 "{"
+unclosed-block 21..22 "["
+unmatched-bracket 25..26 "}"

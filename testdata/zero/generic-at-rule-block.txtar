@@ -1,0 +1,9 @@
+The zero dialect knows no at-rule, so @media reads its block as any block's contents: rules and
+declarations alike, with nesting (CSS Syntax 3, consume a block's contents).
+-- input --
+@media screen { a { color: red } }
+-- tree --
+at-rule 0..34 name 0..6 "@media" prelude "screen" block 15..33
+  rule 16..32 prelude "a" block 19..31
+    declaration 20..30 name 20..25 "color" prelude "red"
+-- errors --

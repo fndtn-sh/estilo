@@ -1,0 +1,36 @@
+Dart Sass decodes the escapes of an at-rule name before it dispatches on it (asPlainIdentifier,
+stylesheet.dart:739, and identifier() in function bodies and nested properties, 855-860), and of
+the keywords it scans, such as else, in, from, to, as and using (scanIdentifier, parser.dart:598-607).
+A custom property is a name whose raw text begins with --, escapes undecoded
+(stylesheet.dart:463-465, 667). Dart Sass compiles the first five lines and rejects each later
+one.
+-- input --
+@\69 f a {} @\65lse if b {} @else {}
+@\6dixin c { @content; }
+@function d() { @\72 eturn 1; }
+@each $e \69n f {} @for $g \66rom 1 \74o 2 {}
+.h { i: { \2d -j: k; } }
+@\65xtend .l;
+@\69 f m;
+.n { \2d -o: 1 +; }
+-- tree --
+at-rule 0..11 name 0..6 "@\\69 f" prelude "a" block 10..10
+at-rule 12..27 name 12..19 "@\\65lse" prelude "if b" block 26..26
+at-rule 28..36 name 28..33 "@else" block 35..35
+at-rule 37..61 name 37..45 "@\\6dixin" prelude "c" block 49..60
+  at-rule 50..59 name 50..58 "@content"
+at-rule 62..93 name 62..71 "@function" prelude "d()" block 77..92
+  at-rule 78..91 name 78..88 "@\\72 eturn" prelude "1"
+at-rule 94..112 name 94..99 "@each" prelude "$e \\69n f" block 111..111
+at-rule 113..139 name 113..117 "@for" prelude "$g \\66rom 1 \\74o 2" block 138..138
+rule 140..164 prelude ".h" block 144..163
+  declaration 145..162 name 145..146 "i" block 149..161
+    declaration 150..160 name 150..156 "\\2d -j" prelude "k"
+at-rule 165..178 name 165..174 "@\\65xtend" prelude ".l"
+at-rule 179..188 name 179..185 "@\\69 f" prelude "m"
+rule 189..208 prelude ".n" block 193..207
+  declaration 194..206 name 194..200 "\\2d -o" prelude "1 +"
+-- errors --
+misplaced-at-rule 165..178 "@\\65xtend .l;"
+missing-block 179..188 "@\\69 f m;"
+invalid-expression 204..205 "+"

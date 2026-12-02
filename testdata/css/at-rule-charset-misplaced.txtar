@@ -1,0 +1,21 @@
+There is no @charset rule: only the first bytes of the sheet spelling @charset "…"; declare the
+encoding, and any other @charset is an unrecognized rule that the browser drops (CSS Syntax 3,
+the @charset rule). One after a rule or nested in one is reported; one with a block is not the
+encoding declaration either, so it is reported for its place and for its block.
+-- input --
+a { color: red }
+@charset "utf-8";
+.b { @charset "utf-8"; }
+@charset "utf-8" {}
+-- tree --
+rule 0..16 prelude "a" block 3..15
+  declaration 4..14 name 4..9 "color" prelude "red"
+at-rule 17..34 name 17..25 "@charset" prelude "\"utf-8\""
+rule 35..59 prelude ".b" block 39..58
+  at-rule 40..57 name 40..48 "@charset" prelude "\"utf-8\""
+at-rule 60..79 name 60..68 "@charset" prelude "\"utf-8\"" block 78..78
+-- errors --
+misplaced-at-rule 17..34 "@charset \"utf-8\";"
+misplaced-at-rule 40..57 "@charset \"utf-8\";"
+misplaced-at-rule 60..79 "@charset \"utf-8\" {}"
+unexpected-block 60..79 "@charset \"utf-8\" {}"

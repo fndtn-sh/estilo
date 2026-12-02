@@ -1,0 +1,43 @@
+@use takes a quoted URL (_urlString, stylesheet.dart:5037-5045), an optional as with an
+identifier or * (1698-1702), else a default namespace that must be a Sass identifier
+(1704-1712), and an optional with ($name: value, …) list, a trailing comma allowed and each
+variable configured once (1722-1778). Dart Sass rejects each line after the first three:
+an unquoted URL, as with nothing, the empty namespace of "", the namespace 123, with before
+as, a !default in @use, an empty with (), a variable configured twice and a URL without a
+path, whose last path segment is empty (utils.dart:530-542).
+-- input --
+@use "sass:math" as m;
+@use "a/_b.scss" as * with ($c: 1, $d_e: (f: g),);
+@use "h" with($i: 1);
+@use j;
+@use "k" as;
+@use "";
+@use "123";
+@use "l" with ($m: n) as o;
+@use "p" with ($q: r !default);
+@use "s" with ();
+@use "t" with ($u: 1, $u: 2);
+@use "//v";
+-- tree --
+at-rule 0..22 name 0..4 "@use" prelude "\"sass:math\" as m"
+at-rule 23..73 name 23..27 "@use" prelude "\"a/_b.scss\" as * with ($c: 1, $d_e: (f: g),)"
+at-rule 74..95 name 74..78 "@use" prelude "\"h\" with($i: 1)"
+at-rule 96..103 name 96..100 "@use" prelude "j"
+at-rule 104..116 name 104..108 "@use" prelude "\"k\" as"
+at-rule 117..125 name 117..121 "@use" prelude "\"\""
+at-rule 126..137 name 126..130 "@use" prelude "\"123\""
+at-rule 138..165 name 138..142 "@use" prelude "\"l\" with ($m: n) as o"
+at-rule 166..197 name 166..170 "@use" prelude "\"p\" with ($q: r !default)"
+at-rule 198..215 name 198..202 "@use" prelude "\"s\" with ()"
+at-rule 216..245 name 216..220 "@use" prelude "\"t\" with ($u: 1, $u: 2)"
+at-rule 246..257 name 246..250 "@use" prelude "\"//v\""
+-- errors --
+invalid-prelude 101..102 "j"
+invalid-prelude 113..115 "as"
+invalid-prelude 122..124 "\"\""
+invalid-prelude 131..136 "\"123\""
+invalid-prelude 160..162 "as"
+invalid-expression 187..188 "!"
+invalid-prelude 213..214 ")"
+invalid-prelude 238..240 "$u"
+invalid-prelude 251..256 "\"//v\""

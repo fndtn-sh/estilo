@@ -1,0 +1,24 @@
+@extend stands in a style rule, a mixin or a content block (stylesheet.dart:989-991), its
+selector raw up to a ! that must start !optional (993-998). Dart Sass compiles the first line
+and the mixin and rejects the top-level @extend and the !optional written apart.
+-- input --
+a { @extend b; @extend .c !optional; }
+@mixin d { @extend e; }
+@extend f;
+g { @extend h ! optional; }
+i { @extend j !important; }
+-- tree --
+rule 0..38 prelude "a" block 3..37
+  at-rule 4..14 name 4..11 "@extend" prelude "b"
+  at-rule 15..36 name 15..22 "@extend" prelude ".c !optional"
+at-rule 39..62 name 39..45 "@mixin" prelude "d" block 49..61
+  at-rule 50..60 name 50..57 "@extend" prelude "e"
+at-rule 63..73 name 63..70 "@extend" prelude "f"
+rule 74..101 prelude "g" block 77..100
+  at-rule 78..99 name 78..85 "@extend" prelude "h ! optional"
+rule 102..129 prelude "i" block 105..128
+  at-rule 106..127 name 106..113 "@extend" prelude "j !important"
+-- errors --
+misplaced-at-rule 63..73 "@extend f;"
+invalid-flag 88..89 "!"
+invalid-flag 116..126 "!important"
