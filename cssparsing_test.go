@@ -11,7 +11,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/cstrlcs/estilo"
+	"github.com/fndtn-sh/estilo"
 )
 
 const (

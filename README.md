@@ -2,8 +2,8 @@
 
 A strict Go parser for CSS, SCSS and Tailwind CSS that gives tools such as linters and formatters a tree with exact byte offsets.
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/cstrlcs/estilo.svg)](https://pkg.go.dev/github.com/cstrlcs/estilo)
-[![CI](https://github.com/cstrlcs/estilo/actions/workflows/ci.yml/badge.svg)](https://github.com/cstrlcs/estilo/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/fndtn-sh/estilo.svg)](https://pkg.go.dev/github.com/fndtn-sh/estilo)
+[![CI](https://github.com/fndtn-sh/estilo/actions/workflows/ci.yml/badge.svg)](https://github.com/fndtn-sh/estilo/actions/workflows/ci.yml)
 
 Each dialect follows its reference, read from source: the CSS Syntax Level 3 Editor's Draft, Dart Sass 1.108.2 and Tailwind CSS 4.3.5. CSS and SCSS are checked against vendored conformance suites, Tailwind against golden tests. Input the reference rejects reports an error. Input it accepts reports none, except where estilo is deliberately stricter so that a sheet without errors is valid in every dialect, such as a `]` that closes nothing, which Tailwind accepts. Parsing never fails: it returns the tree with a sorted list of errors, and it can read a window of a larger file, such as the body of a `<style>` element, keeping offsets in that file.
 
@@ -12,7 +12,7 @@ estilo checks syntax only. It does not validate properties, compile Sass or eval
 ## Install
 
 ```sh
-go get github.com/cstrlcs/estilo@latest
+go get github.com/fndtn-sh/estilo@latest
 ```
 
 estilo supports the two latest Go releases, 1.26 and 1.27.
@@ -44,7 +44,7 @@ at-rule "@import" "\"theme.css\""
 misplaced-at-rule "@import \"theme.css\";"
 ```
 
-The [package documentation](https://pkg.go.dev/github.com/cstrlcs/estilo) covers the rest: windows of a host file, function calls, class selectors and the error codes.
+The [package documentation](https://pkg.go.dev/github.com/fndtn-sh/estilo) covers the rest: windows of a host file, function calls, class selectors and the error codes.
 
 ## License
 

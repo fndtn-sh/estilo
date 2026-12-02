@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/cstrlcs/estilo"
+	"github.com/fndtn-sh/estilo"
 )
 
 func FuzzParse(f *testing.F) {

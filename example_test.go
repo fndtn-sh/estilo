@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/cstrlcs/estilo"
+	"github.com/fndtn-sh/estilo"
 )
 
 func Example() {

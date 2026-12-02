@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/cstrlcs/estilo"
+	"github.com/fndtn-sh/estilo"
 )
 
 const (

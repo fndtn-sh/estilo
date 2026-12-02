@@ -3,7 +3,7 @@ package estilo_test
 import (
 	"testing"
 
-	"github.com/cstrlcs/estilo"
+	"github.com/fndtn-sh/estilo"
 )
 
 func TestUnescape(t *testing.T) {

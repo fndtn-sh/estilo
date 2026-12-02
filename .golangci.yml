@@ -20,7 +20,7 @@ linters:
           list-mode: strict
           allow:
             - $gostd
-            - github.com/cstrlcs/estilo
+            - github.com/fndtn-sh/estilo
     embeddedstructfieldcheck:
       forbid-mutex: true
     errcheck:

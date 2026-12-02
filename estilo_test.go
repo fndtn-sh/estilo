@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/cstrlcs/estilo"
+	"github.com/fndtn-sh/estilo"
 )
 
 func TestParseWithinReadsOnlyTheWindow(t *testing.T) {
